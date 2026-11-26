@@ -1,0 +1,2647 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PARATWADA ESPORTS — Play • Fight • Win</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Rajdhani', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#05080F',
+              900: '#0A0F1D',
+              800: '#111827',
+              700: '#1E293B',
+            },
+            royal: {
+              400: '#38BDF8',
+              500: '#0066FF',
+              600: '#0052CC',
+              900: '#0A1E46',
+            },
+            silver: {
+              200: '#E2E8F0',
+              300: '#CBD5E1',
+              400: '#94A3B8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #03050A;
+      color: #E2E8F0;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #05080F; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0066FF; }
+
+    .royal-glow {
+      box-shadow: 0 0 28px rgba(0, 102, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+    .metallic-text {
+      background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 55%, #64748B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .royal-gradient-btn {
+      background: linear-gradient(135deg, #0066FF 0%, #0284C7 100%);
+      box-shadow: 0 4px 20px rgba(0, 102, 255, 0.4);
+    }
+    .royal-gradient-btn:hover {
+      background: linear-gradient(135deg, #0052CC 0%, #0369A1 100%);
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#03050A] flex justify-center">
+
+  <!-- Main Responsive App Container -->
+  <div class="w-full max-w-[1140px] min-h-screen bg-obsidian-950 sm:border-x sm:border-white/10 shadow-2xl flex flex-col relative">
+
+    <!-- ========================================================= -->
+    <!-- 1. TOP LIVE SCROLLING HEADLINE TICKER                     -->
+    <!-- ========================================================= -->
+    <div class="bg-gradient-to-r from-obsidian-950 via-royal-900/60 to-obsidian-950 border-b border-royal-400/20 px-3 py-1.5 flex items-center gap-2 overflow-hidden">
+      <span id="cloudSyncBadge" onclick="openCloudInfoToast()" class="cursor-pointer shrink-0 px-2 py-0.5 rounded bg-royal-500 text-white text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1">
+        <span id="cloudSyncDot" class="w-1.5 h-1.5 rounded-full bg-white"></span>
+        <span id="cloudSyncText">LIVE</span>
+      </span>
+      <div class="overflow-hidden flex-1">
+        <div id="headlineMarqueeTrack" class="animate-marquee text-xs font-medium text-silver-200 tracking-wide">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+      <button onclick="shareAppLink()" class="shrink-0 px-2.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-royal-400 uppercase tracking-wider transition">
+        Share App
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. STICKY BRANDED NAVIGATION BAR                          -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 bg-obsidian-900/95 backdrop-blur-xl border-b border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo & Name -->
+      <div onclick="switchMainView('tournaments')" class="flex items-center gap-3 cursor-pointer group">
+        <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-obsidian-950 border border-royal-400/50 p-0.5 overflow-hidden royal-glow shrink-0">
+          <img id="headerLogoImg" src="logo.png" alt="Paratwada Esports Logo" onerror="handleLogoFallback(this)" class="w-full h-full object-cover rounded-xl" />
+          <div id="headerLogoSvgFallback" class="hidden w-full h-full flex items-center justify-center bg-gradient-to-br from-royal-900 to-obsidian-950 text-royal-400 font-display font-bold text-xl">
+            <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+              <path d="M18 18L24 10L32 16L40 10L46 18H18Z" fill="#38BDF8"/>
+              <path d="M22 22H38C43.5 22 47 25.5 47 30.5C47 35.5 43.5 39 38 39H29V52H22V22ZM29 28V33H37C39 33 40 32 40 30.5C40 29 39 28 37 28H29Z" fill="#E2E8F0"/>
+              <path d="M14 42L50 24" stroke="#0066FF" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-xl sm:text-2xl tracking-wider leading-none metallic-text">PARATWADA ESPORTS</h1>
+          <p class="text-[10px] sm:text-[11px] font-bold tracking-[0.25em] text-royal-400 uppercase mt-1">PLAY • FIGHT • WIN</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1 bg-obsidian-950/90 p-1 rounded-2xl border border-white/10">
+        <button onclick="switchMainView('tournaments')" id="desk-nav-tournaments" class="px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-royal-500 text-white transition">Tournaments</button>
+        <button onclick="switchMainView('winners')" id="desk-nav-winners" class="px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-silver-400 hover:text-white transition">Upload Win & Podium</button>
+        <button onclick="switchMainView('my-matches')" id="desk-nav-my-matches" class="px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-silver-400 hover:text-white transition">Slots & Room</button>
+        <button onclick="switchMainView('points')" id="desk-nav-points" class="px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-silver-400 hover:text-white transition">Points Calc</button>
+        <button onclick="switchMainView('admin')" id="desk-nav-admin" class="relative px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-silver-400 hover:text-white transition flex items-center gap-1.5">
+          <span>Admin HQ</span>
+          <span id="deskAdminBadge" class="hidden px-1.5 py-0.2 rounded-full bg-red-600 text-white text-[10px] font-extrabold">0</span>
+        </button>
+      </nav>
+
+      <!-- Auth / User Status Button -->
+      <div class="flex items-center gap-2">
+        <button onclick="openTrackStatusModal()" class="hidden sm:flex px-3 py-2 rounded-xl bg-royal-500/15 hover:bg-royal-500/25 border border-royal-400/40 text-xs font-bold text-royal-400 items-center gap-1.5 transition">
+          <span>Track UID</span>
+        </button>
+        <button id="authHeaderBtn" onclick="openAuthModal()" class="px-3.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-royal-400/40 text-xs font-bold text-white flex items-center gap-2 transition active:scale-95">
+          <span id="authStatusDot" class="w-2 h-2 rounded-full bg-royal-400"></span>
+          <span id="authHeaderLabel">Login</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2 w-[92%] max-w-[440px]">
+      <div class="bg-obsidian-900/95 backdrop-blur-md border border-royal-400/60 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-semibold">
+        <span class="w-2.5 h-2.5 rounded-full bg-royal-400 shrink-0 animate-pulse"></span>
+        <span id="toastText">Notification</span>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT AREA                                         -->
+    <!-- ========================================================= -->
+    <main class="flex-1 px-4 sm:px-6 pt-5 pb-28 md:pb-12 space-y-6">
+
+      <!-- ======================================================= -->
+      <!-- HERO BANNER & SOCIAL PROMO LINKS (YT & IG)              -->
+      <!-- ======================================================= -->
+      <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-obsidian-900 via-[#081329] to-obsidian-950 border border-royal-400/25 p-5 sm:p-7 royal-glow">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-royal-500/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-royal-400/10 blur-3xl"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex items-start sm:items-center gap-4">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-obsidian-950 border-2 border-royal-400/60 p-1 shrink-0 shadow-2xl">
+              <img id="heroLogoImg" src="logo.png" alt="Paratwada Esports Crest" onerror="handleLogoFallback(this)" class="w-full h-full object-cover rounded-2xl" />
+              <div id="heroLogoSvgFallback" class="hidden w-full h-full flex items-center justify-center bg-obsidian-900 text-royal-400 font-display font-bold text-3xl">PE</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-royal-500/20 border border-royal-400/30 text-royal-400 text-[10px] font-bold uppercase tracking-wider">
+                <span>OFFICIAL FREE FIRE ARENA</span>
+              </div>
+              <h2 class="font-display font-bold text-2xl sm:text-4xl text-white tracking-wide leading-tight">
+                COMPETE. DOMINATE. <span class="text-royal-400">CLAIM THE CROWN.</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-silver-300 max-w-xl">
+                Register your Solo, Duo, Squad, or 6v6 Clash Squad lineup in seconds. Instant slot confirmation, anti-cheat UID verification, and daily prize pools.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 shrink-0 lg:w-[300px]">
+            <a id="ytPromoLink" href="https://youtube.com/@aadi.plays_" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-obsidian-950/90 hover:bg-red-950/30 border border-white/10 hover:border-red-500/50 transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-500 shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p id="ytPromoTitle" class="text-xs font-bold text-white truncate">YouTube Live & Highlights</p>
+                  <p id="ytPromoHandle" class="text-[11px] text-red-400 font-semibold truncate">@aadi.plays_</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider shrink-0 group-hover:scale-105 transition">Subscribe</span>
+            </a>
+
+            <a id="igPromoLink" href="https://instagram.com/paratwada_esports" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-obsidian-950/90 hover:bg-royal-900/40 border border-white/10 hover:border-royal-400/50 transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500/20 via-pink-500/20 to-purple-600/20 border border-pink-500/40 flex items-center justify-center text-pink-400 shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p id="igPromoTitle" class="text-xs font-bold text-white truncate">Official Slot Lists & Results</p>
+                  <p id="igPromoHandle" class="text-[11px] text-royal-400 font-semibold truncate">@paratwada_esports</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-royal-500 text-white text-[10px] font-bold uppercase tracking-wider shrink-0 group-hover:scale-105 transition">Follow</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 1: TOURNAMENTS (SEPARATE FREE & PAID SECTIONS)     -->
+      <!-- ======================================================= -->
+      <section id="view-tournaments" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-obsidian-900 border border-white/10 p-3 rounded-2xl">
+          <div class="grid grid-cols-3 gap-1.5 bg-obsidian-950 p-1 rounded-xl border border-white/5">
+            <button onclick="setEntryFilter('ALL')" id="filter-entry-ALL" class="px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-royal-500 text-white transition">All Matches</button>
+            <button onclick="setEntryFilter('FREE')" id="filter-entry-FREE" class="px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-emerald-400 hover:bg-emerald-500/10 transition">Free Entry</button>
+            <button onclick="setEntryFilter('PAID')" id="filter-entry-PAID" class="px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-amber-400 hover:bg-amber-500/10 transition">Paid Entry</button>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+            <button onclick="setModeFilter('ALL')" id="filter-mode-ALL" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white/15 text-white shrink-0">All Modes</button>
+            <button onclick="setModeFilter('SOLO')" id="filter-mode-SOLO" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-obsidian-950 text-silver-400 hover:text-white border border-white/10 shrink-0">Solo</button>
+            <button onclick="setModeFilter('DUO')" id="filter-mode-DUO" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-obsidian-950 text-silver-400 hover:text-white border border-white/10 shrink-0">Duo</button>
+            <button onclick="setModeFilter('SQUAD')" id="filter-mode-SQUAD" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-obsidian-950 text-silver-400 hover:text-white border border-white/10 shrink-0">Squad</button>
+            <button onclick="setModeFilter('6V6')" id="filter-mode-6V6" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-obsidian-950 text-silver-400 hover:text-white border border-white/10 shrink-0">6v6 CS</button>
+            <button onclick="openTrackStatusModal()" class="sm:hidden px-3 py-1.5 rounded-lg text-[11px] font-bold bg-royal-500/20 text-royal-400 border border-royal-400/40 shrink-0">Track UID</button>
+          </div>
+        </div>
+
+        <div id="freeTournamentsBlock" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-6 rounded-full bg-emerald-400"></span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white uppercase tracking-wide">Free Entry Tournaments & Scrims</h3>
+            </div>
+            <span id="freeCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">0 Active</span>
+          </div>
+          <div id="freeTournamentsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div id="paidTournamentsBlock" class="space-y-3 pt-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-6 rounded-full bg-amber-400"></span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white uppercase tracking-wide">Paid Prize-Pool Tournaments</h3>
+            </div>
+            <span id="paidCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">0 Active</span>
+          </div>
+          <div id="paidTournamentsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="pt-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-6 rounded-full bg-royal-400"></span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white uppercase tracking-wide">Hall of Champions</h3>
+            </div>
+            <button onclick="switchMainView('winners')" class="text-xs font-bold text-royal-400 hover:underline">View All Winners →</button>
+          </div>
+          <div id="homeChampionsPreview" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 2: UPLOAD WINNING IMAGE & CHAMPIONS PODIUM         -->
+      <!-- ======================================================= -->
+      <section id="view-winners" class="hidden space-y-6">
+        <div class="bg-gradient-to-br from-obsidian-900 via-[#08152E] to-obsidian-950 border border-royal-400/40 rounded-3xl p-4 sm:p-6 space-y-4 royal-glow">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-royal-400">BOOYAH PROOF & FEATURE SUBMISSION</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase">Upload Your Winning Screenshot</h2>
+              <p class="text-xs text-silver-300">Won a Paratwada Esports match? Upload your end-game Booyah screenshot to get featured on the Champions Podium & generate your HD Winner Poster!</p>
+            </div>
+            <button onclick="openAdminWinnerQuickJump()" class="px-3.5 py-2 rounded-xl bg-obsidian-950 hover:bg-obsidian-800 border border-royal-400/40 text-royal-400 font-display font-bold text-xs uppercase tracking-wider self-start sm:self-center shrink-0">
+              Admin Verify Queue
+            </button>
+          </div>
+
+          <form onsubmit="submitWinningImageClaim(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
+            <div class="lg:col-span-5 flex flex-col justify-between bg-obsidian-950 border-2 border-dashed border-royal-400/40 hover:border-royal-400 rounded-2xl p-4 text-center space-y-3 transition">
+              <div id="winUploadPreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-white/15 bg-black aspect-video">
+                <img id="winUploadPreviewImg" src="" alt="Booyah Preview" class="w-full h-full object-contain" />
+                <button type="button" onclick="clearWinUploadPreview()" class="absolute top-2 right-2 px-2 py-1 rounded-lg bg-red-600/90 text-white text-[10px] font-bold">Remove</button>
+              </div>
+
+              <div id="winUploadPlaceholder" class="py-5 space-y-2">
+                <div class="w-12 h-12 rounded-2xl bg-royal-500/20 text-royal-400 mx-auto flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <p class="font-bold text-white text-sm">Select End-Game Booyah Screenshot</p>
+                <p class="text-[11px] text-silver-400">Auto-compressed HD preview • Supports PNG/JPG</p>
+              </div>
+
+              <label class="cursor-pointer w-full py-2.5 px-4 rounded-xl royal-gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider inline-block">
+                Choose Winning Screenshot
+                <input id="winScreenshotFileInput" type="file" accept="image/*" onchange="handleWinningImageSelect(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-silver-300 font-semibold block mb-1">Winning Team / Player Name *</label>
+                <input id="claimTeamName" required type="text" placeholder="e.g. FRONT REGION (FR ⚚)" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="text-silver-300 font-semibold block mb-1">Tournament / Scrim Name *</label>
+                <input id="claimTourneyName" required type="text" placeholder="e.g. PARATWADA NIGHTLY SCRIMS #14" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="text-silver-300 font-semibold block mb-1">Total Squad / Solo Kills *</label>
+                <input id="claimTotalKills" required type="number" min="0" max="99" placeholder="e.g. 18" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="text-silver-300 font-semibold block mb-1">Captain Free Fire UID *</label>
+                <input id="claimCaptainUid" required type="text" placeholder="e.g. 2149087612" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-silver-300 font-semibold block mb-1">Winning Squad Roster & MVP IGN *</label>
+                <input id="claimRosterText" required type="text" placeholder="e.g. FR ⚚ Ⱥᴅɪᴛʏᴀ (MVP), FR ⚚ Ɗᴇᴇᴘ, FR ⚚ Tøxɪᴄ, FR ⚚ Vɪᴠᴇᴋ" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2 pt-1">
+                <button type="submit" class="w-full py-3 rounded-xl royal-gradient-btn text-white font-display font-bold text-sm uppercase tracking-wider shadow-lg">
+                  Submit Winning Proof for Podium & Poster
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-6 rounded-full bg-royal-400"></span>
+            <h3 class="font-display font-bold text-2xl text-white uppercase tracking-wide">Verified Hall of Champions</h3>
+          </div>
+          <span class="text-xs text-silver-400">Click "Generate IG Poster" on any winner</span>
+        </div>
+
+        <div id="allChampionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 3: LIVE SLOT SHEET & ANTI-LEAK ROOM VAULT          -->
+      <!-- ======================================================= -->
+      <section id="view-my-matches" class="hidden space-y-5">
+        <div class="bg-obsidian-900 border border-royal-400/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-royal-400">LIVE LOBBY & SLOT SHEET</span>
+            <h2 class="font-display font-bold text-2xl text-white uppercase">Confirmed Slot List & Room Vault</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="slotSheetTourneySelect" onchange="renderSlotsAndRoomView()" class="bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none"></select>
+            <button onclick="downloadSlotSheetPoster()" class="px-3.5 py-2 rounded-xl royal-gradient-btn text-white text-xs font-bold uppercase tracking-wider">
+              Download Slot Sheet PNG
+            </button>
+          </div>
+        </div>
+
+        <div id="selectedTourneyRoomVaultCard"></div>
+
+        <div class="bg-obsidian-900 border border-white/10 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg text-white uppercase">Official Confirmed Slot Sheet</h3>
+            <span id="slotSheetSummaryBadge" class="text-xs font-bold text-royal-400">0/12 Confirmed</span>
+          </div>
+          <div id="publicSlotSheetGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg text-white uppercase">Recent Team Registrations</h3>
+            <button onclick="openTrackStatusModal()" class="text-xs font-bold text-royal-400 hover:underline">Search by UID / Team →</button>
+          </div>
+          <div id="myMatchesList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 4: FFWS POINTS TABLE CALCULATOR & PNG EXPORTER     -->
+      <!-- ======================================================= -->
+      <section id="view-points" class="hidden space-y-5">
+        <div class="bg-obsidian-900 border border-royal-400/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-royal-400">OFFICIAL FFWS SCORING ENGINE</span>
+            <h2 class="font-display font-bold text-2xl text-white uppercase">Instant Points Table & Standings Maker</h2>
+            <p class="text-xs text-silver-400">Booyah (#1)=12, #2=9, #3=8, #4=7, #5=6, #6=5, #7=4, #8=3, #9=2, #10=1, #11-12=0 + 1 Pt/Kill</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="loadSamplePointsStandings()" class="px-3 py-2 rounded-xl bg-obsidian-950 hover:bg-obsidian-800 border border-white/15 text-xs font-bold text-silver-200">Load Sample</button>
+            <button onclick="downloadPointsTablePoster()" class="px-4 py-2 rounded-xl royal-gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider">
+              Export 1080x1350 Standings PNG
+            </button>
+          </div>
+        </div>
+
+        <form onsubmit="addPointsTableEntry(event)" class="bg-obsidian-900 border border-white/10 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 text-xs">
+          <div class="sm:col-span-5">
+            <label class="text-silver-400 font-semibold block mb-1">Team Name *</label>
+            <input id="ptTeamInput" required type="text" placeholder="e.g. FRONT REGION (FR ⚚)" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="text-silver-400 font-semibold block mb-1">Placement Rank *</label>
+            <select id="ptRankInput" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none">
+              <option value="1">#1 BOOYAH (+12 pts)</option>
+              <option value="2">#2 Place (+9 pts)</option>
+              <option value="3">#3 Place (+8 pts)</option>
+              <option value="4">#4 Place (+7 pts)</option>
+              <option value="5">#5 Place (+6 pts)</option>
+              <option value="6">#6 Place (+5 pts)</option>
+              <option value="7">#7 Place (+4 pts)</option>
+              <option value="8">#8 Place (+3 pts)</option>
+              <option value="9">#9 Place (+2 pts)</option>
+              <option value="10">#10 Place (+1 pt)</option>
+              <option value="11">#11 Place (0 pts)</option>
+              <option value="12">#12 Place (0 pts)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-silver-400 font-semibold block mb-1">Team Kills *</label>
+            <input id="ptKillsInput" required type="number" min="0" max="60" value="0" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2 flex items-end">
+            <button type="submit" class="w-full py-2.5 rounded-xl royal-gradient-btn text-white font-display font-bold text-sm uppercase tracking-wider">+ Add / Sum</button>
+          </div>
+        </form>
+
+        <div class="bg-obsidian-900 border border-white/10 rounded-2xl overflow-hidden">
+          <div class="p-3.5 border-b border-white/10 flex items-center justify-between gap-2">
+            <input id="ptTitleInput" type="text" value="PARATWADA NIGHTLY SCRIMS — OVERALL STANDINGS" class="bg-transparent font-display font-bold text-base sm:text-lg text-white uppercase focus:outline-none w-full" />
+            <button onclick="clearPointsTable()" class="text-xs text-red-400 hover:underline shrink-0 font-semibold">Reset Table</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-obsidian-950 text-silver-400 uppercase text-[10px] tracking-wider">
+                <tr>
+                  <th class="py-3 px-3">Rank</th>
+                  <th class="py-3 px-3">Team Name</th>
+                  <th class="py-3 px-3 text-center">Matches</th>
+                  <th class="py-3 px-3 text-center">Place Pts</th>
+                  <th class="py-3 px-3 text-center">Kill Pts</th>
+                  <th class="py-3 px-3 text-center text-royal-400">Total</th>
+                  <th class="py-3 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="pointsTableBody" class="divide-y divide-white/5"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- VIEW 5: ADMIN COMMAND CENTER                            -->
+      <!-- ======================================================= -->
+      <section id="view-admin" class="hidden space-y-5">
+        <div id="adminLockedScreen" class="bg-obsidian-900 border border-royal-400/30 rounded-3xl p-8 text-center max-w-md mx-auto space-y-4 my-6">
+          <div class="w-16 h-16 rounded-2xl bg-royal-500/20 border border-royal-400/40 text-royal-400 mx-auto flex items-center justify-center">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-2xl text-white uppercase">Organizer Command Center</h2>
+            <p class="text-xs text-silver-400 mt-1">Enter your Admin PIN to manage player registrations, Firebase Live Cloud Sync, tournaments, and winners.</p>
+          </div>
+          <div class="max-w-[220px] mx-auto space-y-3">
+            <input id="inlineAdminPinInput" type="password" maxlength="6" placeholder="PIN (1234)" class="w-full text-center tracking-[0.4em] font-display font-bold text-xl bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl py-2.5 text-white focus:outline-none" />
+            <button onclick="unlockAdminFromInline()" class="w-full py-3 rounded-xl royal-gradient-btn text-white font-display font-bold text-sm uppercase tracking-wider">Unlock Admin Panel</button>
+          </div>
+        </div>
+
+        <div id="adminUnlockedWorkspace" class="hidden space-y-5">
+          <div class="bg-gradient-to-r from-royal-900/60 to-obsidian-900 border border-royal-400/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-royal-400">ADMIN ACCESS GRANTED</span>
+              <h2 class="font-display font-bold text-2xl text-white uppercase">Paratwada Esports Control Room</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="exportRegistrationsText()" class="px-3 py-2 rounded-xl bg-obsidian-950 hover:bg-obsidian-800 border border-white/15 text-xs font-bold text-silver-200">Copy All Rosters</button>
+              <button onclick="lockAdminMode()" class="px-3 py-2 rounded-xl bg-red-950/70 hover:bg-red-900 border border-red-500/40 text-xs font-bold text-red-300">Lock Admin</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-obsidian-900 p-1.5 rounded-2xl border border-white/10">
+            <button onclick="switchAdminSubTab('inbox')" id="admin-sub-inbox" class="py-2.5 px-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-royal-500 text-white flex items-center justify-center gap-1.5">
+              <span>Team Entries</span>
+              <span id="subTabPendingCount" class="px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[10px]">0</span>
+            </button>
+            <button onclick="switchAdminSubTab('win-claims')" id="admin-sub-win-claims" class="py-2.5 px-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-silver-400 hover:text-white flex items-center justify-center gap-1.5">
+              <span>Win Proofs</span>
+              <span id="subTabWinClaimsCount" class="hidden px-1.5 py-0.5 rounded-full bg-amber-500 text-black text-[10px] font-extrabold">0</span>
+            </button>
+            <button onclick="switchAdminSubTab('create-tourney')" id="admin-sub-create-tourney" class="py-2.5 px-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-silver-400 hover:text-white">
+              + Matches
+            </button>
+            <button onclick="switchAdminSubTab('announce-winner')" id="admin-sub-announce-winner" class="py-2.5 px-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-silver-400 hover:text-white">
+              + Podium
+            </button>
+            <button onclick="switchAdminSubTab('settings')" id="admin-sub-settings" class="py-2.5 px-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-silver-400 hover:text-white">
+              Cloud & Brand
+            </button>
+          </div>
+
+          <!-- ADMIN SUBTAB 1: PLAYER REGISTRATIONS INBOX -->
+          <div id="admin-panel-inbox" class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-lg text-white uppercase">Submitted Teams & Player UIDs</h3>
+              <span id="totalSubmissionsLabel" class="text-xs text-silver-400">0 Total Entries</span>
+            </div>
+            <div id="adminRegistrationsList" class="space-y-3"></div>
+          </div>
+
+          <!-- ADMIN SUBTAB 1B: PENDING WINNING SCREENSHOT CLAIMS -->
+          <div id="admin-panel-win-claims" class="hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-lg text-royal-400 uppercase">Player-Uploaded Winning Screenshots (Verify Booyah)</h3>
+              <span id="totalWinClaimsLabel" class="text-xs text-silver-400">0 Claims</span>
+            </div>
+            <div id="adminWinClaimsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- ADMIN SUBTAB 2: CREATE & MANAGE TOURNAMENTS -->
+          <div id="admin-panel-create-tourney" class="hidden space-y-5">
+            <form onsubmit="handleCreateTournament(event)" class="bg-obsidian-900 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4">
+              <h3 class="font-display font-bold text-lg text-royal-400 uppercase">Launch New Tournament</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label class="text-silver-300 font-semibold block mb-1">Tournament Title *</label>
+                  <input id="newTourneyTitle" required type="text" placeholder="e.g. PARATWADA SUNDAY CHAMPIONSHIP" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="text-silver-300 font-semibold block mb-1">Entry Type *</label>
+                    <select id="newTourneyType" onchange="toggleNewTourneyFeeField()" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none">
+                      <option value="FREE">FREE ENTRY</option>
+                      <option value="PAID">PAID ENTRY</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="text-silver-300 font-semibold block mb-1">Format Mode *</label>
+                    <select id="newTourneyMode" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none">
+                      <option value="SQUAD">SQUAD (4v4 BR)</option>
+                      <option value="6V6">6v6 CLASH SQUAD</option>
+                      <option value="DUO">DUO (2 Players)</option>
+                      <option value="SOLO">SOLO (1 Player)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="newTourneyFeeWrap" class="hidden">
+                  <label class="text-amber-400 font-semibold block mb-1">Entry Fee (₹) *</label>
+                  <input id="newTourneyFee" type="text" placeholder="e.g. ₹100 / Squad" class="w-full bg-obsidian-950 border border-amber-500/40 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                </div>
+
+                <div>
+                  <label class="text-silver-300 font-semibold block mb-1">Prize Pool / Reward *</label>
+                  <input id="newTourneyPrize" required type="text" placeholder="e.g. ₹2,500 + Champion Title" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                </div>
+
+                <div>
+                  <label class="text-silver-300 font-semibold block mb-1">Map & Schedule *</label>
+                  <input id="newTourneySchedule" required type="text" placeholder="e.g. Bermuda • Tonight 8:30 PM" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                </div>
+
+                <div>
+                  <label class="text-silver-300 font-semibold block mb-1">Max Slots *</label>
+                  <input id="newTourneyMaxSlots" required type="number" min="2" max="48" value="12" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                </div>
+
+                <div>
+                  <label class="text-silver-300 font-semibold block mb-1">Custom Room ID (Optional now)</label>
+                  <input id="newTourneyRoomId" type="text" placeholder="e.g. 92841055" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                </div>
+
+                <div>
+                  <label class="text-silver-300 font-semibold block mb-1">Room Password</label>
+                  <input id="newTourneyRoomPass" type="text" placeholder="e.g. PE2026" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                </div>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl royal-gradient-btn text-white font-display font-bold text-sm uppercase tracking-wider">Publish Tournament Live</button>
+            </form>
+
+            <div class="space-y-3">
+              <h3 class="font-display font-bold text-lg text-white uppercase">Active Tournaments & Room ID Controls</h3>
+              <div id="adminManageTournamentsList" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- ADMIN SUBTAB 3: WINNER ANNOUNCEMENTS & TITLES -->
+          <div id="admin-panel-announce-winner" class="hidden space-y-5">
+            <form onsubmit="handleAnnounceWinner(event)" class="bg-obsidian-900 border border-royal-400/30 rounded-2xl p-4 sm:p-5 space-y-4">
+              <h3 class="font-display font-bold text-lg text-royal-400 uppercase">Publish Champion & Title Announcement</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label class="text-silver-300 font-semibold block mb-1">Winning Team / Player Name *</label>
+                  <input id="winTeamInput" required type="text" placeholder="e.g. FRONT REGION (FR ⚚)" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                </div>
+                <div>
+                  <label class="text-silver-300 font-semibold block mb-1">Tournament Title *</label>
+                  <input id="winTourneyInput" required type="text" placeholder="e.g. PARATWADA ROYAL CUP S1" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                </div>
+                <div>
+                  <label class="text-silver-300 font-semibold block mb-1">Official Crown / Title Awarded *</label>
+                  <input id="winTitleBadgeInput" required type="text" placeholder="e.g. KINGS OF PARATWADA • ₹3,000" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                </div>
+                <div>
+                  <label class="text-silver-300 font-semibold block mb-1">Tournament MVP (IGN) *</label>
+                  <input id="winMvpInput" required type="text" placeholder="e.g. FR ⚚ Ⱥᴅɪᴛʏᴀ (19 Kills)" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="text-silver-300 font-semibold block mb-1">Winning Roster IGNs (Comma Separated)</label>
+                  <input id="winRosterInput" type="text" placeholder="e.g. FR ⚚ Ⱥᴅɪᴛʏᴀ, FR ⚚ Ɗᴇᴇᴘ, FR ⚚ Tøxɪᴄ, FR ⚚ Vɪᴠᴇᴋ" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                </div>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl royal-gradient-btn text-white font-display font-bold text-sm uppercase tracking-wider">Post Winner to Hall of Champions</button>
+            </form>
+
+            <div id="adminWinnersManageList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- ADMIN SUBTAB 4: FIREBASE CLOUD SYNC, LOGO & SETTINGS -->
+          <div id="admin-panel-settings" class="hidden bg-obsidian-900 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4 text-xs">
+            <h3 class="font-display font-bold text-lg text-royal-400 uppercase">Firebase Live Cloud Sync & Brand Settings</h3>
+
+            <!-- Firebase Realtime Database Live Sync Card -->
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-royal-900/40 to-obsidian-950 border border-royal-400/40 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="px-2 py-0.5 rounded bg-royal-500/20 text-royal-400 text-[10px] font-extrabold uppercase">MULTI-DEVICE REAL-TIME SYNC</span>
+                  <h4 class="font-display font-bold text-lg text-white mt-0.5">Connect Free Firebase Realtime Database</h4>
+                </div>
+                <span id="firebaseStatusPill" class="px-2.5 py-1 rounded-full bg-white/10 text-silver-300 text-[10px] font-bold uppercase">Local Browser Mode</span>
+              </div>
+              <p class="text-[11px] text-silver-300 leading-relaxed">
+                1. Go to <strong>console.firebase.google.com</strong> → Create free project → <strong>Build → Realtime Database → Create Database (Start in Test Mode)</strong>.<br/>
+                2. Copy your Database URL (e.g. <code class="text-royal-400">https://paratwada-esports-default-rtdb.firebaseio.com</code>) and paste it below so every player sees live slots, room IDs, and registrations instantly!
+              </p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="setFirebaseUrlInput" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="flex-1 bg-obsidian-950 border border-royal-400/40 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+                <button type="button" onclick="connectAndSyncFirebase()" class="px-4 py-2.5 rounded-xl royal-gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider shrink-0">
+                  Save & Sync Cloud
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Logo Uploader -->
+            <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-bold text-white text-sm">Official Paratwada Esports Logo</p>
+                <p class="text-[11px] text-silver-400">Uses <code class="text-royal-400">logo.png</code> on GitHub Pages, or upload custom image here.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="cursor-pointer px-3.5 py-2 rounded-xl royal-gradient-btn text-white font-bold uppercase tracking-wider">
+                  Upload Logo
+                  <input type="file" accept="image/*" onchange="handleCustomLogoUpload(event)" class="hidden" />
+                </label>
+                <button onclick="resetCustomLogo()" class="px-3 py-2 rounded-xl bg-obsidian-800 text-silver-300 font-semibold">Reset</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="sm:col-span-2">
+                <label class="text-silver-300 font-semibold block mb-1">Live Top Headline Ticker Text</label>
+                <input id="setHeadlineInput" type="text" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="text-silver-300 font-semibold block mb-1">YouTube Channel Handle / Title</label>
+                <input id="setYtHandleInput" type="text" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="text-silver-300 font-semibold block mb-1">YouTube Channel URL</label>
+                <input id="setYtUrlInput" type="url" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="text-silver-300 font-semibold block mb-1">Instagram Handle</label>
+                <input id="setIgHandleInput" type="text" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="text-silver-300 font-semibold block mb-1">Instagram Profile URL</label>
+                <input id="setIgUrlInput" type="url" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="text-silver-300 font-semibold block mb-1">Organizer UPI ID (For Paid Matches)</label>
+                <input id="setUpiIdInput" type="text" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="text-silver-300 font-semibold block mb-1">Admin Security PIN</label>
+                <input id="setAdminPinInput" type="text" maxlength="6" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+            </div>
+
+            <button onclick="saveSiteSettings()" class="w-full py-3 rounded-xl royal-gradient-btn text-white font-display font-bold text-sm uppercase tracking-wider">Save All Site Settings</button>
+
+            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-white">GitHub Data Backup & Restore</p>
+                <p class="text-[11px] text-silver-400">Export or restore all tournaments, slots, and podium winners as JSON.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="exportBackupJson()" class="px-3 py-2 rounded-xl bg-obsidian-950 hover:bg-obsidian-800 border border-white/15 text-silver-200 font-bold">Export JSON</button>
+                <label class="cursor-pointer px-3 py-2 rounded-xl bg-obsidian-950 hover:bg-obsidian-800 border border-royal-400/40 text-royal-400 font-bold">
+                  Import JSON
+                  <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MOBILE BOTTOM NAVIGATION BAR                              -->
+    <!-- ========================================================= -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-obsidian-900/95 backdrop-blur-xl border-t border-white/10 px-1.5 py-2 grid grid-cols-5 gap-1">
+      <button onclick="switchMainView('tournaments')" id="mob-nav-tournaments" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-royal-400 bg-royal-500/15">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+        <span class="text-[10px] font-bold">Matches</span>
+      </button>
+
+      <button onclick="switchMainView('winners')" id="mob-nav-winners" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-silver-400">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <span class="text-[10px] font-bold">Win Proof</span>
+      </button>
+
+      <button onclick="switchMainView('my-matches')" id="mob-nav-my-matches" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-silver-400">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+        </svg>
+        <span class="text-[10px] font-bold">Slots/Room</span>
+      </button>
+
+      <button onclick="switchMainView('points')" id="mob-nav-points" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-silver-400">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        <span class="text-[10px] font-bold">Points</span>
+      </button>
+
+      <button onclick="switchMainView('admin')" id="mob-nav-admin" class="relative flex flex-col items-center justify-center py-1.5 rounded-xl text-silver-400">
+        <span id="mobAdminBadge" class="hidden absolute top-1 right-3 px-1.5 rounded-full bg-red-600 text-white text-[9px] font-extrabold">0</span>
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+        <span class="text-[10px] font-bold">Admin</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: DYNAMIC TEAM REGISTRATION (SOLO/DUO/SQUAD/6v6)   -->
+    <!-- ========================================================= -->
+    <div id="registrationModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div class="bg-obsidian-900 border border-royal-400/50 rounded-3xl w-full max-w-[520px] p-5 space-y-4 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="regModalEntryBadge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-400">FREE ENTRY</span>
+              <span id="regModalModeBadge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-royal-500/20 text-royal-400">SQUAD</span>
+            </div>
+            <h3 id="regModalTourneyTitle" class="font-display font-bold text-xl text-white uppercase mt-1">Tournament Name</h3>
+          </div>
+          <button onclick="closeRegistrationModal()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-silver-200">✕</button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-obsidian-950 border border-white/10 rounded-xl p-2.5">
+          <span class="text-[11px] text-silver-400">Quick Fill Roster:</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="autofillFromPlayerProfile()" class="px-2.5 py-1 rounded-lg bg-royal-500/20 hover:bg-royal-500/30 border border-royal-400/40 text-royal-400 text-[11px] font-bold">My Profile</button>
+            <button type="button" onclick="autofillFrontRegionDemo()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-silver-200 text-[11px] font-bold">FRONT REGION (FR ⚚)</button>
+          </div>
+        </div>
+
+        <form onsubmit="submitTournamentRegistration(event)" class="space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="sm:col-span-2">
+              <label class="text-silver-300 font-semibold block mb-1">Team / Squad Name *</label>
+              <input id="regTeamName" required type="text" placeholder="e.g. FRONT REGION" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+            </div>
+            <div>
+              <label class="text-silver-300 font-semibold block mb-1">Team Tag *</label>
+              <input id="regTeamTag" required type="text" placeholder="e.g. FR ⚚" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-silver-300 font-semibold block mb-1">Captain WhatsApp Number (For Room ID & Alerts) *</label>
+            <input id="regWhatsapp" required type="tel" placeholder="e.g. +91 9876543210" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-royal-400 font-bold uppercase tracking-wider text-[11px]" id="regPlayersSectionLabel">Player IGNs & Free Fire UIDs *</label>
+              <span class="text-[10px] text-silver-400">Exact in-game name & numeric UID</span>
+            </div>
+            <div id="dynamicPlayersInputs" class="space-y-2"></div>
+          </div>
+
+          <div id="paidPaymentSection" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/40 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-amber-400 uppercase text-[11px]">Paid Match Entry Fee</span>
+              <span id="regPaidFeeDisplay" class="font-display font-bold text-base text-white">₹100</span>
+            </div>
+            <div class="flex items-center justify-between bg-obsidian-950 px-3 py-2 rounded-xl border border-white/10">
+              <span class="text-silver-300">UPI ID: <strong id="regUpiIdText" class="text-white">paratwadaesports@upi</strong></span>
+              <button type="button" onclick="copyOrganizerUpi()" class="text-royal-400 font-bold hover:underline">COPY UPI</button>
+            </div>
+            <div>
+              <label class="text-amber-300 font-semibold block mb-1">UPI Transaction / UTR Reference ID (12 Digits) *</label>
+              <input id="regUtrInput" type="text" placeholder="Enter 12-digit UTR number after payment" class="w-full bg-obsidian-950 border border-amber-500/40 rounded-xl px-3 py-2 text-white focus:outline-none" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl royal-gradient-btn text-white font-display font-bold text-base uppercase tracking-wider shadow-lg">
+            Confirm Registration & Notify Admin
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: PLAYER PROFILE & ADMIN LOGIN                     -->
+    <!-- ========================================================= -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-obsidian-900 border border-royal-400/40 rounded-3xl w-full max-w-[400px] p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div class="flex items-center gap-2.5">
+            <img id="modalLogoImg" src="logo.png" onerror="handleLogoFallback(this)" class="w-8 h-8 rounded-lg object-cover border border-royal-400/50" />
+            <h3 class="font-display font-bold text-lg text-white uppercase">Paratwada Esports ID</h3>
+          </div>
+          <button onclick="closeAuthModal()" class="p-1.5 rounded-full bg-white/10 text-silver-300">✕</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5 bg-obsidian-950 p-1 rounded-xl border border-white/10">
+          <button onclick="switchAuthTab('player')" id="authTabPlayer" class="py-2 rounded-lg text-xs font-bold uppercase bg-royal-500 text-white">Player Profile</button>
+          <button onclick="switchAuthTab('admin')" id="authTabAdmin" class="py-2 rounded-lg text-xs font-bold uppercase text-silver-400">Admin Login</button>
+        </div>
+
+        <form id="playerAuthForm" onsubmit="savePlayerProfile(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="text-silver-300 font-semibold block mb-1">Player Name / IGN *</label>
+            <input id="profIgnInput" required type="text" placeholder="e.g. FR ⚚ Ⱥᴅɪᴛʏᴀ" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-silver-300 font-semibold block mb-1">Free Fire Numeric UID *</label>
+            <input id="profUidInput" required type="text" placeholder="e.g. 2149087612" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-silver-300 font-semibold block mb-1">Default Squad / Team Name</label>
+            <input id="profTeamInput" type="text" placeholder="e.g. FRONT REGION" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-silver-300 font-semibold block mb-1">WhatsApp Number *</label>
+            <input id="profWhatsappInput" required type="tel" placeholder="e.g. +91 9876543210" class="w-full bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-white focus:outline-none" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl royal-gradient-btn text-white font-display font-bold text-sm uppercase tracking-wider">Save Player ID</button>
+        </form>
+
+        <form id="adminAuthForm" onsubmit="submitAdminModalLogin(event)" class="hidden space-y-3 text-xs">
+          <p class="text-silver-400">Log in as Organizer to manage player entries, connect Firebase Cloud Sync, publish Room IDs, and announce champions.</p>
+          <div>
+            <label class="text-silver-300 font-semibold block mb-1">Admin Security PIN (Default: 1234)</label>
+            <input id="modalAdminPinInput" required type="password" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.4em] font-display font-bold text-xl bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl py-2.5 text-white focus:outline-none" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl royal-gradient-btn text-white font-display font-bold text-sm uppercase tracking-wider">Enter Admin Command Center</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: TRACK SLOT & REGISTRATION STATUS BY UID/TEAM     -->
+    <!-- ========================================================= -->
+    <div id="trackStatusModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-obsidian-900 border border-royal-400/40 rounded-3xl w-full max-w-[460px] p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div>
+            <span class="text-[10px] font-bold text-royal-400 uppercase">INSTANT SLOT CHECKER</span>
+            <h3 class="font-display font-bold text-xl text-white uppercase">Track Registration & Slot #</h3>
+          </div>
+          <button onclick="closeTrackStatusModal()" class="p-1.5 rounded-full bg-white/10 text-silver-300">✕</button>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="trackUidOrTeamInput" oninput="runTrackUidSearch()" type="text" placeholder="Enter Free Fire UID or Team Name (e.g. FRONT REGION)" class="flex-1 bg-obsidian-950 border border-white/15 focus:border-royal-400 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none" />
+          <button onclick="runTrackUidSearch()" class="px-4 py-2.5 rounded-xl royal-gradient-btn text-white font-display font-bold text-xs uppercase">Check</button>
+        </div>
+
+        <div id="trackSearchResults" class="space-y-2.5 max-h-[320px] overflow-y-auto text-xs"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 4: FULLSCREEN WINNING IMAGE LIGHTBOX                -->
+    <!-- ========================================================= -->
+    <div id="imageLightboxModal" onclick="closeImageLightbox()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+      <div onclick="event.stopPropagation()" class="bg-obsidian-900 border border-royal-400/40 rounded-3xl max-w-3xl w-full p-3 space-y-3">
+        <div class="flex items-center justify-between px-2">
+          <h4 id="lightboxCaption" class="font-display font-bold text-lg text-white uppercase">Winning Screenshot</h4>
+          <button onclick="closeImageLightbox()" class="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold">✕ Close</button>
+        </div>
+        <img id="lightboxImg" src="" alt="Booyah Proof" class="w-full max-h-[75vh] object-contain rounded-2xl bg-black" />
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION STATE, FIREBASE CLOUD SYNC & UI LOGIC         -->
+  <!-- ========================================================= -->
+  <script>
+    const STORAGE_KEY = 'paratwada_esports_official_v3';
+    const CLOUD_URL_KEY = 'paratwada_esports_firebase_url_v1';
+
+    const DEFAULT_STATE = {
+      settings: {
+        headline: "🔥 PARATWADA ESPORTS SEASON 2 REGISTRATIONS LIVE! • UPLOAD YOUR BOOYAH WINNING SCREENSHOT FOR PODIUM & HD POSTER • DAILY FREE SCRIMS AT 8:30 PM • SUNDAY ₹2,500 GRAND PRIZE POOL 🔥",
+        ytHandle: "@aadi.plays_",
+        ytUrl: "https://youtube.com/@aadi.plays_",
+        igHandle: "@paratwada_esports",
+        igUrl: "https://instagram.com/paratwada_esports",
+        upiId: "paratwadaesports@upi",
+        adminPin: "1234",
+        customLogoDataUrl: "",
+        firebaseDbUrl: ""
+      },
+      tournaments: [
+        {
+          id: "t_free_squad_1",
+          title: "PARATWADA NIGHTLY SCRIMS #14",
+          type: "FREE",
+          mode: "SQUAD",
+          fee: "FREE",
+          prize: "₹500 + Featured Story Shoutout",
+          schedule: "Bermuda • Tonight 8:30 PM",
+          maxSlots: 12,
+          roomId: "84920174",
+          roomPass: "PE830",
+          roomPublished: false
+        },
+        {
+          id: "t_free_6v6_1",
+          title: "6v6 CLASH SQUAD UNLIMITED AMMO",
+          type: "FREE",
+          mode: "6V6",
+          fee: "FREE",
+          prize: "Clash Kings Title + Custom Room Pass",
+          schedule: "Bermuda CS • Tomorrow 6:00 PM",
+          maxSlots: 8,
+          roomId: "77410922",
+          roomPass: "CS6V6",
+          roomPublished: false
+        },
+        {
+          id: "t_paid_squad_1",
+          title: "PARATWADA ROYAL CUP — CHAMPIONSHIP",
+          type: "PAID",
+          mode: "SQUAD",
+          fee: "₹100 / Squad",
+          prize: "₹2,500 Cash + Official Crown Title",
+          schedule: "Bermuda + Purgatory • Sunday 7:00 PM",
+          maxSlots: 12,
+          roomId: "99201488",
+          roomPass: "ROYAL26",
+          roomPublished: false
+        },
+        {
+          id: "t_paid_solo_1",
+          title: "ONE-TAP SOLO SURVIVAL SHOWDOWN",
+          type: "PAID",
+          mode: "SOLO",
+          fee: "₹30 / Player",
+          prize: "₹1,000 + Per Kill ₹15",
+          schedule: "Kalahari • Saturday 9:00 PM",
+          maxSlots: 48,
+          roomId: "55129041",
+          roomPass: "SOLO1",
+          roomPublished: false
+        }
+      ],
+      registrations: [
+        {
+          id: "reg_demo_1",
+          tournamentId: "t_free_squad_1",
+          tournamentTitle: "PARATWADA NIGHTLY SCRIMS #14",
+          entryType: "FREE",
+          mode: "SQUAD",
+          teamName: "FRONT REGION",
+          teamTag: "FR ⚚",
+          whatsapp: "+91 9823011420",
+          players: [
+            { ign: "FR ⚚ Ⱥᴅɪᴛʏᴀ", uid: "2149087612" },
+            { ign: "FR ⚚ Ɗᴇᴇᴘ", uid: "2389104451" },
+            { ign: "FR ⚚ Tøxɪᴄ", uid: "1940283711" },
+            { ign: "FR ⚚ Vɪᴠᴇᴋ", uid: "2567190234" }
+          ],
+          utrId: "",
+          status: "APPROVED",
+          slotNumber: 1,
+          submittedAt: "Today, 4:10 PM"
+        },
+        {
+          id: "reg_demo_2",
+          tournamentId: "t_paid_squad_1",
+          tournamentTitle: "PARATWADA ROYAL CUP — CHAMPIONSHIP",
+          entryType: "PAID",
+          mode: "SQUAD",
+          teamName: "VIDARBHA MAFIA",
+          teamTag: "VM",
+          whatsapp: "+91 9765432190",
+          players: [
+            { ign: "VM_BHAI", uid: "1847291044" },
+            { ign: "VM_AKASH", uid: "2091847261" },
+            { ign: "VM_SUMIT", uid: "2491028471" },
+            { ign: "VM_YASH", uid: "2781904215" }
+          ],
+          utrId: "433189024712",
+          status: "PENDING",
+          slotNumber: null,
+          submittedAt: "Just now"
+        }
+      ],
+      winClaims: [],
+      winners: [
+        {
+          id: "win_1",
+          teamName: "FRONT REGION (FR ⚚)",
+          tournamentTitle: "PARATWADA LAUNCH INVITATIONAL",
+          titleAwarded: "👑 KINGS OF PARATWADA • ₹2,000",
+          mvp: "FR ⚚ Ⱥᴅɪᴛʏᴀ (21 Kills)",
+          roster: "FR ⚚ Ⱥᴅɪᴛʏᴀ • FR ⚚ Ɗᴇᴇᴘ • FR ⚚ Tøxɪᴄ • FR ⚚ Vɪᴠᴇᴋ",
+          imageDataUrl: "",
+          date: "Season 1 Finale"
+        },
+        {
+          id: "win_2",
+          teamName: "MELGHAT DOMINATORS",
+          tournamentTitle: "6v6 CLASH SQUAD SHOWDOWN",
+          titleAwarded: "⚔️ UNDEFEATED 6v6 CHAMPIONS",
+          mvp: "MD_VIKRAM (16 Headshots)",
+          roster: "MD_VIKRAM • MD_ARJUN • MD_ROHIT • MD_SAGAR • MD_DEV • MD_KARAN",
+          imageDataUrl: "",
+          date: "Weekly Clash"
+        }
+      ],
+      pointsStandings: [
+        { team: "FRONT REGION (FR ⚚)", matches: 3, placePts: 29, killPts: 24 },
+        { team: "MELGHAT DOMINATORS", matches: 3, placePts: 22, killPts: 19 },
+        { team: "VIDARBHA MAFIA", matches: 3, placePts: 18, killPts: 15 },
+        { team: "AMRAVATI TITANS", matches: 3, placePts: 14, killPts: 12 }
+      ]
+    };
+
+    let appState = loadState();
+    let playerProfile = loadPlayerProfile();
+    let isAdminLoggedIn = false;
+    let activeEntryFilter = 'ALL';
+    let activeModeFilter = 'ALL';
+    let activeRegisterTourneyId = null;
+    let pendingWinImageDataUrl = "";
+    let cloudSyncConnected = false;
+
+    // --- STORAGE & FIREBASE REALTIME REST SYNC ---
+    function loadState() {
+      const savedUrl = localStorage.getItem(CLOUD_URL_KEY) || "";
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            settings: {
+              ...DEFAULT_STATE.settings,
+              ...(parsed.settings || {}),
+              firebaseDbUrl: savedUrl || (parsed.settings && parsed.settings.firebaseDbUrl) || ""
+            }
+          };
+        }
+      } catch (err) {
+        console.warn("State fallback:", err);
+      }
+      const fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      fresh.settings.firebaseDbUrl = savedUrl;
+      return fresh;
+    }
+
+    function normalizeFirebaseUrl(rawUrl) {
+      if (!rawUrl) return "";
+      let clean = rawUrl.trim().replace(/\/+$/, "");
+      if (!clean.startsWith("http")) clean = "https://" + clean;
+      return clean;
+    }
+
+    async function pushStateToFirebase() {
+      const baseUrl = normalizeFirebaseUrl(appState.settings.firebaseDbUrl);
+      if (!baseUrl) return;
+      try {
+        const res = await fetch(`${baseUrl}/paratwada_esports_live.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(appState)
+        });
+        if (res.ok) {
+          cloudSyncConnected = true;
+          updateCloudSyncIndicators();
+        }
+      } catch (err) {
+        console.warn("Firebase push failed:", err);
+      }
+    }
+
+    async function pullStateFromFirebase(silent = true) {
+      const baseUrl = normalizeFirebaseUrl(appState.settings.firebaseDbUrl);
+      if (!baseUrl) {
+        cloudSyncConnected = false;
+        updateCloudSyncIndicators();
+        return;
+      }
+      try {
+        const res = await fetch(`${baseUrl}/paratwada_esports_live.json`);
+        if (!res.ok) throw new Error("Firebase fetch failed");
+        const remote = await res.json();
+        if (remote && remote.tournaments) {
+          const keepUrl = appState.settings.firebaseDbUrl;
+          appState = {
+            ...DEFAULT_STATE,
+            ...remote,
+            settings: { ...DEFAULT_STATE.settings, ...(remote.settings || {}), firebaseDbUrl: keepUrl }
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          cloudSyncConnected = true;
+          renderEverything();
+          if (!silent) showToast("Synced live data from Firebase Cloud!");
+        } else {
+          // Initialize empty cloud database with current state
+          await pushStateToFirebase();
+          if (!silent) showToast("Connected & uploaded initial data to Firebase!");
+        }
+      } catch (err) {
+        cloudSyncConnected = false;
+        updateCloudSyncIndicators();
+        if (!silent) showToast("Could not connect to Firebase URL. Check Test Mode rules.");
+      }
+    }
+
+    window.connectAndSyncFirebase = async function() {
+      const inputEl = document.getElementById('setFirebaseUrlInput');
+      const url = normalizeFirebaseUrl(inputEl.value);
+      appState.settings.firebaseDbUrl = url;
+      localStorage.setItem(CLOUD_URL_KEY, url);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+
+      if (!url) {
+        cloudSyncConnected = false;
+        updateCloudSyncIndicators();
+        showToast("Firebase URL cleared. Switched to Local Mode.");
+        return;
+      }
+      showToast("Connecting to Firebase Realtime Database...");
+      await pullStateFromFirebase(false);
+    };
+
+    function updateCloudSyncIndicators() {
+      const badge = document.getElementById('cloudSyncBadge');
+      const dot = document.getElementById('cloudSyncDot');
+      const text = document.getElementById('cloudSyncText');
+      const pill = document.getElementById('firebaseStatusPill');
+
+      if (cloudSyncConnected && appState.settings.firebaseDbUrl) {
+        if (badge) badge.className = "cursor-pointer shrink-0 px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1";
+        if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-white animate-ping";
+        if (text) text.textContent = "CLOUD LIVE";
+        if (pill) {
+          pill.textContent = "● Cloud Sync Active";
+          pill.className = "px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold uppercase";
+        }
+      } else {
+        if (badge) badge.className = "cursor-pointer shrink-0 px-2 py-0.5 rounded bg-royal-500 text-white text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1";
+        if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-white";
+        if (text) text.textContent = "LIVE";
+        if (pill) {
+          pill.textContent = "Local Browser Mode";
+          pill.className = "px-2.5 py-1 rounded-full bg-white/10 text-silver-300 text-[10px] font-bold uppercase";
+        }
+      }
+    }
+
+    window.openCloudInfoToast = function() {
+      if (cloudSyncConnected) {
+        showToast("Cloud Sync Active: All players see real-time slots & room IDs!");
+      } else {
+        showToast("Tip: Connect a free Firebase URL in Admin HQ → Cloud & Brand for multi-device sync!");
+      }
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        showToast("Storage full! Remove old screenshots or export backup.");
+      }
+      renderEverything();
+      pushStateToFirebase();
+    }
+
+    function loadPlayerProfile() {
+      try {
+        const raw = localStorage.getItem('paratwada_player_profile_v1');
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    window.handleLogoFallback = function(imgEl) {
+      if (!imgEl) return;
+      imgEl.classList.add('hidden');
+      const fallbackEl = imgEl.nextElementSibling;
+      if (fallbackEl) {
+        fallbackEl.classList.remove('hidden');
+      }
+    };
+
+    function applyBrandLogos() {
+      const customSrc = appState.settings.customLogoDataUrl;
+      const srcToUse = customSrc || 'logo.png';
+      ['headerLogoImg', 'heroLogoImg', 'modalLogoImg'].forEach(id => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        img.classList.remove('hidden');
+        if (img.nextElementSibling) img.nextElementSibling.classList.add('hidden');
+        if (img.getAttribute('src') !== srcToUse) {
+          img.src = srcToUse;
+        }
+      });
+    }
+
+    window.handleCustomLogoUpload = function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        appState.settings.customLogoDataUrl = reader.result;
+        saveState();
+        showToast("Official Logo updated across the app!");
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.resetCustomLogo = function() {
+      appState.settings.customLogoDataUrl = "";
+      saveState();
+      showToast("Logo reset to default logo.png");
+    };
+
+    // --- TOAST & CLIPBOARD ---
+    window.showToast = function(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      banner.classList.remove('opacity-0', '-translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', '-translate-y-2');
+      }, 3000);
+    };
+
+    window.copyText = function(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    };
+
+    // --- NAVIGATION ---
+    window.switchMainView = function(viewName) {
+      ['tournaments', 'winners', 'my-matches', 'points', 'admin'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+        const dBtn = document.getElementById(`desk-nav-${v}`);
+        if (dBtn) {
+          dBtn.classList.remove('bg-royal-500', 'text-white');
+          dBtn.classList.add('text-silver-400');
+        }
+        const mBtn = document.getElementById(`mob-nav-${v}`);
+        if (mBtn) {
+          mBtn.classList.remove('text-royal-400', 'bg-royal-500/15');
+          mBtn.classList.add('text-silver-400');
+        }
+      });
+
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      const activeDesk = document.getElementById(`desk-nav-${viewName}`);
+      if (activeDesk) {
+        activeDesk.classList.remove('text-silver-400');
+        activeDesk.classList.add('bg-royal-500', 'text-white');
+      }
+      const activeMob = document.getElementById(`mob-nav-${viewName}`);
+      if (activeMob) {
+        activeMob.classList.remove('text-silver-400');
+        activeMob.classList.add('text-royal-400', 'bg-royal-500/15');
+      }
+
+      if (viewName === 'admin') renderAdminWorkspace();
+      if (viewName === 'my-matches') renderSlotsAndRoomView();
+      if (viewName === 'points') renderPointsTable();
+    };
+
+    window.shareAppLink = function() {
+      const shareText = `🔥 Join PARATWADA ESPORTS Tournaments & Scrims! Register Solo/Duo/Squad/6v6 & upload your Booyah winning proof here: ${window.location.href}`;
+      copyText(shareText, "App invite link copied! Share in WhatsApp groups.");
+    };
+
+    window.setEntryFilter = function(entryType) {
+      activeEntryFilter = entryType;
+      ['ALL', 'FREE', 'PAID'].forEach(type => {
+        const btn = document.getElementById(`filter-entry-${type}`);
+        if (!btn) return;
+        if (type === entryType) {
+          btn.className = 'px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-royal-500 text-white transition';
+        } else {
+          const color = type === 'FREE' ? 'text-emerald-400 hover:bg-emerald-500/10' : (type === 'PAID' ? 'text-amber-400 hover:bg-amber-500/10' : 'text-silver-300 hover:bg-white/5');
+          btn.className = `px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider ${color} transition`;
+        }
+      });
+      renderTournaments();
+    };
+
+    window.setModeFilter = function(mode) {
+      activeModeFilter = mode;
+      ['ALL', 'SOLO', 'DUO', 'SQUAD', '6V6'].forEach(m => {
+        const btn = document.getElementById(`filter-mode-${m}`);
+        if (m === mode) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-royal-500 text-white shrink-0';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-obsidian-950 text-silver-400 hover:text-white border border-white/10 shrink-0';
+        }
+      });
+      renderTournaments();
+    };
+
+    // --- RENDER HEADER, HEADLINE & PROMOS ---
+    function renderHeaderAndPromos() {
+      applyBrandLogos();
+      updateCloudSyncIndicators();
+
+      const text = appState.settings.headline;
+      document.getElementById('headlineMarqueeTrack').innerHTML = `
+        <span class="mx-8">${text}</span>
+        <span class="mx-8">${text}</span>
+      `;
+
+      document.getElementById('ytPromoLink').href = appState.settings.ytUrl;
+      document.getElementById('ytPromoHandle').textContent = appState.settings.ytHandle;
+      document.getElementById('igPromoLink').href = appState.settings.igUrl;
+      document.getElementById('igPromoHandle').textContent = appState.settings.igHandle;
+
+      const pendingRegCount = appState.registrations.filter(r => r.status === 'PENDING').length;
+      const pendingWinCount = (appState.winClaims || []).length;
+      const totalAdminAlerts = pendingRegCount + pendingWinCount;
+
+      ['deskAdminBadge', 'mobAdminBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = totalAdminAlerts;
+        el.classList.toggle('hidden', totalAdminAlerts === 0);
+      });
+
+      const subRegEl = document.getElementById('subTabPendingCount');
+      if (subRegEl) {
+        subRegEl.textContent = pendingRegCount;
+        subRegEl.classList.toggle('hidden', pendingRegCount === 0);
+      }
+
+      const subWinEl = document.getElementById('subTabWinClaimsCount');
+      if (subWinEl) {
+        subWinEl.textContent = pendingWinCount;
+        subWinEl.classList.toggle('hidden', pendingWinCount === 0);
+      }
+
+      const authLabel = document.getElementById('authHeaderLabel');
+      const authDot = document.getElementById('authStatusDot');
+      if (isAdminLoggedIn) {
+        authLabel.textContent = 'Admin Active';
+        authDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+      } else if (playerProfile) {
+        authLabel.textContent = playerProfile.ign;
+        authDot.className = 'w-2 h-2 rounded-full bg-royal-400';
+      } else {
+        authLabel.textContent = 'Login';
+        authDot.className = 'w-2 h-2 rounded-full bg-silver-400';
+      }
+    }
+
+    // --- RENDER TOURNAMENTS ---
+    function renderTournaments() {
+      const freeBlock = document.getElementById('freeTournamentsBlock');
+      const paidBlock = document.getElementById('paidTournamentsBlock');
+      const freeGrid = document.getElementById('freeTournamentsGrid');
+      const paidGrid = document.getElementById('paidTournamentsGrid');
+
+      freeBlock.classList.toggle('hidden', activeEntryFilter === 'PAID');
+      paidBlock.classList.toggle('hidden', activeEntryFilter === 'FREE');
+
+      const filtered = appState.tournaments.filter(t => activeModeFilter === 'ALL' || t.mode === activeModeFilter);
+      const freeList = filtered.filter(t => t.type === 'FREE');
+      const paidList = filtered.filter(t => t.type === 'PAID');
+
+      document.getElementById('freeCountBadge').textContent = `${freeList.length} Active`;
+      document.getElementById('paidCountBadge').textContent = `${paidList.length} Active`;
+
+      freeGrid.innerHTML = freeList.length ? freeList.map(buildTournamentCardHTML).join('') : `<p class="text-xs text-silver-400 bg-obsidian-900/60 p-4 rounded-2xl border border-white/5">No Free tournaments matching this mode right now.</p>`;
+      paidGrid.innerHTML = paidList.length ? paidList.map(buildTournamentCardHTML).join('') : `<p class="text-xs text-silver-400 bg-obsidian-900/60 p-4 rounded-2xl border border-white/5">No Paid tournaments matching this mode right now.</p>`;
+    }
+
+    function buildTournamentCardHTML(t) {
+      const isFree = t.type === 'FREE';
+      const regs = appState.registrations.filter(r => r.tournamentId === t.id && r.status !== 'REJECTED');
+      const filled = regs.length;
+      const pct = Math.min(100, Math.round((filled / t.maxSlots) * 100));
+      const isFull = filled >= t.maxSlots;
+
+      return `
+        <div class="bg-obsidian-900 border ${isFree ? 'border-emerald-500/25 hover:border-emerald-400/50' : 'border-amber-500/30 hover:border-amber-400/60'} rounded-2xl p-4 flex flex-col justify-between gap-4 transition shadow-lg">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${isFree ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'}">
+                  ${isFree ? 'FREE ENTRY' : `PAID • ${t.fee}`}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-royal-500/20 text-royal-400 border border-royal-400/30">
+                  ${t.mode}
+                </span>
+              </div>
+              <span class="text-[11px] font-bold text-silver-300">${filled}/${t.maxSlots} Slots</span>
+            </div>
+
+            <h4 class="font-display font-bold text-xl text-white tracking-wide leading-snug">${t.title}</h4>
+
+            <div class="grid grid-cols-2 gap-2 text-xs bg-obsidian-950 p-2.5 rounded-xl border border-white/5">
+              <div>
+                <span class="text-[10px] text-silver-400 block uppercase">Prize / Title</span>
+                <span class="font-bold text-royal-400">${t.prize}</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-silver-400 block uppercase">Schedule</span>
+                <span class="font-semibold text-silver-200">${t.schedule}</span>
+              </div>
+            </div>
+
+            <div class="w-full h-1.5 bg-obsidian-950 rounded-full overflow-hidden">
+              <div class="h-full ${isFree ? 'bg-emerald-400' : 'bg-amber-400'} rounded-full transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>
+
+          <button onclick="openRegistrationModal('${t.id}')" ${isFull ? 'disabled' : ''} class="w-full py-3 rounded-xl font-display font-bold text-sm uppercase tracking-wider transition active:scale-95 ${isFull ? 'bg-obsidian-800 text-silver-400 cursor-not-allowed' : 'royal-gradient-btn text-white'}">
+            ${isFull ? 'Slots Full' : `Register ${t.mode} Now`}
+          </button>
+        </div>
+      `;
+    }
+
+    // --- DYNAMIC TEAM REGISTRATION MODAL ---
+    function getPlayerCountForMode(mode) {
+      if (mode === 'SOLO') return 1;
+      if (mode === 'DUO') return 2;
+      if (mode === '6V6') return 6;
+      return 4;
+    }
+
+    window.openRegistrationModal = function(tourneyId) {
+      const t = appState.tournaments.find(item => item.id === tourneyId);
+      if (!t) return;
+      activeRegisterTourneyId = tourneyId;
+
+      document.getElementById('regModalTourneyTitle').textContent = t.title;
+      const entryBadge = document.getElementById('regModalEntryBadge');
+      entryBadge.textContent = t.type === 'FREE' ? 'FREE ENTRY' : `PAID • ${t.fee}`;
+      entryBadge.className = t.type === 'FREE'
+        ? 'px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-400'
+        : 'px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/20 text-amber-400';
+
+      document.getElementById('regModalModeBadge').textContent = `${t.mode} (${getPlayerCountForMode(t.mode)} Players)`;
+
+      const paidSec = document.getElementById('paidPaymentSection');
+      const utrInput = document.getElementById('regUtrInput');
+      if (t.type === 'PAID') {
+        paidSec.classList.remove('hidden');
+        document.getElementById('regPaidFeeDisplay').textContent = t.fee;
+        document.getElementById('regUpiIdText').textContent = appState.settings.upiId;
+        utrInput.required = true;
+      } else {
+        paidSec.classList.add('hidden');
+        utrInput.required = false;
+      }
+
+      const count = getPlayerCountForMode(t.mode);
+      document.getElementById('regPlayersSectionLabel').textContent = `Enter ${count} Player IGN${count > 1 ? 's' : ''} & Free Fire UID${count > 1 ? 's' : ''} *`;
+      const container = document.getElementById('dynamicPlayersInputs');
+      container.innerHTML = '';
+
+      for (let i = 1; i <= count; i++) {
+        container.innerHTML += `
+          <div class="grid grid-cols-12 gap-2 items-center bg-obsidian-950 p-2 rounded-xl border border-white/10">
+            <span class="col-span-2 sm:col-span-1 text-center font-display font-bold text-xs text-royal-400">P${i}</span>
+            <input type="text" id="regPlayerIgn_${i}" required placeholder="${i === 1 ? 'Captain IGN' : `Player ${i} IGN`}" class="col-span-5 sm:col-span-6 bg-obsidian-900 border border-white/10 focus:border-royal-400 rounded-lg px-2.5 py-2 text-white text-xs focus:outline-none" />
+            <input type="text" id="regPlayerUid_${i}" required pattern="[0-9]{6,14}" title="Enter numeric Free Fire UID" placeholder="FF UID" class="col-span-5 bg-obsidian-900 border border-white/10 focus:border-royal-400 rounded-lg px-2.5 py-2 text-white text-xs focus:outline-none" />
+          </div>
+        `;
+      }
+
+      if (playerProfile) {
+        if (playerProfile.team) document.getElementById('regTeamName').value = playerProfile.team;
+        if (playerProfile.whatsapp) document.getElementById('regWhatsapp').value = playerProfile.whatsapp;
+        const p1Ign = document.getElementById('regPlayerIgn_1');
+        const p1Uid = document.getElementById('regPlayerUid_1');
+        if (p1Ign) p1Ign.value = playerProfile.ign || '';
+        if (p1Uid) p1Uid.value = playerProfile.uid || '';
+      }
+
+      document.getElementById('registrationModal').classList.remove('hidden');
+    };
+
+    window.closeRegistrationModal = function() {
+      document.getElementById('registrationModal').classList.add('hidden');
+    };
+
+    window.autofillFromPlayerProfile = function() {
+      if (!playerProfile) {
+        showToast("Save your Player Profile first via top Login button!");
+        return;
+      }
+      document.getElementById('regTeamName').value = playerProfile.team || playerProfile.ign;
+      document.getElementById('regWhatsapp').value = playerProfile.whatsapp || '';
+      const p1Ign = document.getElementById('regPlayerIgn_1');
+      const p1Uid = document.getElementById('regPlayerUid_1');
+      if (p1Ign) p1Ign.value = playerProfile.ign;
+      if (p1Uid) p1Uid.value = playerProfile.uid;
+      showToast("Filled from your Player ID!");
+    };
+
+    window.autofillFrontRegionDemo = function() {
+      const frRoster = [
+        { ign: "FR ⚚ Ⱥᴅɪᴛʏᴀ", uid: "2149087612" },
+        { ign: "FR ⚚ Ɗᴇᴇᴘ", uid: "2389104451" },
+        { ign: "FR ⚚ Tøxɪᴄ", uid: "1940283711" },
+        { ign: "FR ⚚ Vɪᴠᴇᴋ", uid: "2567190234" },
+        { ign: "FR ⚚ Sʜᴏᴜʀʏᴀ", uid: "2819045612" },
+        { ign: "FR ⚚ Ɍᴀᴠᴀɴ", uid: "2940182736" }
+      ];
+      document.getElementById('regTeamName').value = "FRONT REGION";
+      document.getElementById('regTeamTag').value = "FR ⚚";
+      document.getElementById('regWhatsapp').value = "+91 9823011420";
+      frRoster.forEach((p, idx) => {
+        const ignEl = document.getElementById(`regPlayerIgn_${idx + 1}`);
+        const uidEl = document.getElementById(`regPlayerUid_${idx + 1}`);
+        if (ignEl) ignEl.value = p.ign;
+        if (uidEl) uidEl.value = p.uid;
+      });
+      showToast("FRONT REGION (FR ⚚) roster filled!");
+    };
+
+    window.copyOrganizerUpi = function() {
+      copyText(appState.settings.upiId, "Organizer UPI ID copied!");
+    };
+
+    window.submitTournamentRegistration = function(e) {
+      e.preventDefault();
+      const t = appState.tournaments.find(item => item.id === activeRegisterTourneyId);
+      if (!t) return;
+
+      const count = getPlayerCountForMode(t.mode);
+      const players = [];
+      for (let i = 1; i <= count; i++) {
+        players.push({
+          ign: document.getElementById(`regPlayerIgn_${i}`).value.trim(),
+          uid: document.getElementById(`regPlayerUid_${i}`).value.trim()
+        });
+      }
+
+      const newReg = {
+        id: 'reg_' + Date.now(),
+        tournamentId: t.id,
+        tournamentTitle: t.title,
+        entryType: t.type,
+        mode: t.mode,
+        teamName: document.getElementById('regTeamName').value.trim().toUpperCase(),
+        teamTag: document.getElementById('regTeamTag').value.trim().toUpperCase(),
+        whatsapp: document.getElementById('regWhatsapp').value.trim(),
+        players,
+        utrId: t.type === 'PAID' ? document.getElementById('regUtrInput').value.trim() : '',
+        status: 'PENDING',
+        submittedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+
+      appState.registrations.unshift(newReg);
+      closeRegistrationModal();
+      saveState();
+      showToast(`Registered ${newReg.teamName}! Admin notified for slot assignment.`);
+      switchMainView('my-matches');
+    };
+
+    // --- UPLOAD WINNING IMAGE (BOOYAH PROOF) & COMPRESSION ---
+    window.handleWinningImageSelect = function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 900;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingWinImageDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+
+          document.getElementById('winUploadPreviewImg').src = pendingWinImageDataUrl;
+          document.getElementById('winUploadPreviewWrap').classList.remove('hidden');
+          document.getElementById('winUploadPlaceholder').classList.add('hidden');
+          showToast("Booyah screenshot ready!");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearWinUploadPreview = function() {
+      pendingWinImageDataUrl = "";
+      document.getElementById('winScreenshotFileInput').value = "";
+      document.getElementById('winUploadPreviewWrap').classList.add('hidden');
+      document.getElementById('winUploadPlaceholder').classList.remove('hidden');
+    };
+
+    window.submitWinningImageClaim = function(e) {
+      e.preventDefault();
+      if (!pendingWinImageDataUrl) {
+        showToast("Please select your Booyah winning screenshot first!");
+        return;
+      }
+
+      const claim = {
+        id: 'claim_' + Date.now(),
+        teamName: document.getElementById('claimTeamName').value.trim().toUpperCase(),
+        tournamentTitle: document.getElementById('claimTourneyName').value.trim().toUpperCase(),
+        kills: parseInt(document.getElementById('claimTotalKills').value, 10) || 0,
+        captainUid: document.getElementById('claimCaptainUid').value.trim(),
+        roster: document.getElementById('claimRosterText').value.trim(),
+        imageDataUrl: pendingWinImageDataUrl,
+        submittedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+
+      if (!appState.winClaims) appState.winClaims = [];
+      appState.winClaims.unshift(claim);
+      e.target.reset();
+      clearWinUploadPreview();
+      saveState();
+      showToast("Winning screenshot sent to Admin for Podium verification!");
+    };
+
+    window.openImageLightbox = function(imgSrc, caption) {
+      if (!imgSrc) return;
+      document.getElementById('lightboxImg').src = imgSrc;
+      document.getElementById('lightboxCaption').textContent = caption || 'Booyah Proof';
+      document.getElementById('imageLightboxModal').classList.remove('hidden');
+    };
+
+    window.closeImageLightbox = function() {
+      document.getElementById('imageLightboxModal').classList.add('hidden');
+    };
+
+    // --- RENDER CHAMPIONS / WINNERS + 1-CLICK HD POSTER ---
+    function renderChampions() {
+      const homeGrid = document.getElementById('homeChampionsPreview');
+      const allGrid = document.getElementById('allChampionsGrid');
+
+      const cardsHTML = appState.winners.map(w => `
+        <div class="relative overflow-hidden bg-gradient-to-br from-obsidian-900 via-[#0B1730] to-obsidian-950 border border-royal-400/40 rounded-2xl p-4 sm:p-5 space-y-3 royal-glow flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-royal-500/20 border border-royal-400/40 text-royal-400 text-[10px] font-bold uppercase tracking-wider">
+                ${w.titleAwarded}
+              </span>
+              <span class="text-[11px] text-silver-400 font-semibold">${w.date}</span>
+            </div>
+
+            ${w.imageDataUrl ? `
+              <div onclick="openImageLightbox('${w.imageDataUrl}', '${w.teamName} — ${w.tournamentTitle}')" class="relative rounded-xl overflow-hidden border border-royal-400/30 bg-black aspect-video cursor-pointer group">
+                <img src="${w.imageDataUrl}" alt="${w.teamName} Booyah" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-bold text-royal-400 border border-royal-400/40">🔍 View Booyah Proof</span>
+              </div>
+            ` : ''}
+
+            <div>
+              <p class="text-[11px] font-bold text-silver-400 uppercase tracking-wider">${w.tournamentTitle}</p>
+              <h4 class="font-display font-bold text-2xl text-white tracking-wide mt-0.5">${w.teamName}</h4>
+            </div>
+
+            <div class="bg-obsidian-950/90 border border-white/10 rounded-xl p-2.5 space-y-1 text-xs">
+              <p class="text-royal-400 font-bold">★ MVP / Kills: <span class="text-white font-semibold">${w.mvp}</span></p>
+              ${w.roster ? `<p class="text-[11px] text-silver-300">Roster: ${w.roster}</p>` : ''}
+            </div>
+          </div>
+
+          <button onclick="generateWinnerPosterPNG('${w.id}')" class="w-full py-2.5 rounded-xl royal-gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5">
+            <span>📸 Generate 1080x1350 IG Winner Poster</span>
+          </button>
+        </div>
+      `).join('');
+
+      homeGrid.innerHTML = appState.winners.slice(0, 2).map(w => `
+        <div class="bg-obsidian-900 border border-royal-400/35 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-royal-500/20 text-royal-400">${w.titleAwarded}</span>
+            <span class="text-[10px] text-silver-400">${w.tournamentTitle}</span>
+          </div>
+          <h4 class="font-display font-bold text-xl text-white">${w.teamName}</h4>
+          <div class="flex items-center justify-between text-xs">
+            <p class="text-silver-300">MVP: <strong class="text-royal-400">${w.mvp}</strong></p>
+            <button onclick="generateWinnerPosterPNG('${w.id}')" class="text-royal-400 font-bold hover:underline">Download Poster</button>
+          </div>
+        </div>
+      `).join('');
+
+      allGrid.innerHTML = cardsHTML || `<p class="text-xs text-silver-400">No winners announced yet.</p>`;
+    }
+
+    // --- 1-CLICK 1080x1350 HD WINNER POSTER GENERATOR ---
+    window.generateWinnerPosterPNG = function(winId) {
+      const w = appState.winners.find(item => item.id === winId);
+      if (!w) return;
+      showToast("Rendering 1080x1350 HD Champion Poster...");
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+
+      const finishDraw = (proofImg) => {
+        const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
+        bgGrad.addColorStop(0, '#04070F');
+        bgGrad.addColorStop(0.5, '#081838');
+        bgGrad.addColorStop(1, '#03050A');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(36, 36, 1008, 1278);
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(52, 52, 976, 1246);
+
+        ctx.fillStyle = '#38BDF8';
+        ctx.font = 'bold 28px Rajdhani, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('PARATWADA ESPORTS OFFICIAL', 540, 115);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 74px Rajdhani, sans-serif';
+        ctx.fillText('BOOYAH CHAMPIONS', 540, 190);
+
+        ctx.fillStyle = 'rgba(0, 102, 255, 0.35)';
+        ctx.fillRect(140, 220, 800, 56);
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = 'bold 30px Rajdhani, sans-serif';
+        ctx.fillText(w.tournamentTitle.toUpperCase(), 540, 258);
+
+        ctx.fillStyle = '#05080F';
+        ctx.fillRect(100, 310, 880, 495);
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(100, 310, 880, 495);
+
+        if (proofImg) {
+          const ratio = Math.min(872 / proofImg.width, 487 / proofImg.height);
+          const nw = proofImg.width * ratio;
+          const nh = proofImg.height * ratio;
+          ctx.drawImage(proofImg, 100 + (880 - nw) / 2, 310 + (495 - nh) / 2, nw, nh);
+        } else {
+          ctx.fillStyle = '#38BDF8';
+          ctx.font = 'bold 120px Rajdhani, sans-serif';
+          ctx.fillText('👑 #1 BOOYAH', 540, 580);
+        }
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 68px Rajdhani, sans-serif';
+        ctx.fillText(w.teamName.toUpperCase(), 540, 900);
+
+        ctx.fillStyle = '#38BDF8';
+        ctx.font = 'bold 38px Rajdhani, sans-serif';
+        ctx.fillText(w.titleAwarded.toUpperCase(), 540, 965);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = 'bold 30px Inter, sans-serif';
+        ctx.fillText(`★ MVP: ${w.mvp}`, 540, 1040);
+
+        if (w.roster) {
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '600 24px Inter, sans-serif';
+          ctx.fillText(w.roster.slice(0, 62), 540, 1095);
+        }
+
+        ctx.fillStyle = '#38BDF8';
+        ctx.font = 'bold 28px Rajdhani, sans-serif';
+        ctx.fillText(`IG: ${appState.settings.igHandle}   •   YT: ${appState.settings.ytHandle}`, 540, 1235);
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 22px Rajdhani, sans-serif';
+        ctx.fillText('PLAY • FIGHT • WIN', 540, 1272);
+
+        const link = document.createElement('a');
+        link.download = `Paratwada_Esports_Winner_${w.teamName.replace(/[^a-zA-Z0-9]/g, '_')}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast("HD Winner Poster downloaded!");
+      };
+
+      if (w.imageDataUrl) {
+        const img = new Image();
+        img.onload = () => finishDraw(img);
+        img.onerror = () => finishDraw(null);
+        img.src = w.imageDataUrl;
+      } else {
+        finishDraw(null);
+      }
+    };
+
+    // --- RENDER SLOTS SHEET & ANTI-LEAK ROOM VAULT ---
+    function renderSlotsAndRoomView() {
+      const selectEl = document.getElementById('slotSheetTourneySelect');
+      if (selectEl && appState.tournaments.length > 0) {
+        const currentVal = selectEl.value;
+        selectEl.innerHTML = appState.tournaments.map(t => `<option value="${t.id}">${t.title} (${t.mode})</option>`).join('');
+        if (currentVal && appState.tournaments.some(t => t.id === currentVal)) {
+          selectEl.value = currentVal;
+        }
+      }
+
+      const selectedId = selectEl ? selectEl.value : (appState.tournaments[0]?.id || '');
+      const selectedTourney = appState.tournaments.find(t => t.id === selectedId);
+      const vaultCard = document.getElementById('selectedTourneyRoomVaultCard');
+      const slotGrid = document.getElementById('publicSlotSheetGrid');
+
+      if (selectedTourney) {
+        const approvedTeams = appState.registrations.filter(r => r.tournamentId === selectedTourney.id && r.status === 'APPROVED');
+        document.getElementById('slotSheetSummaryBadge').textContent = `${approvedTeams.length}/${selectedTourney.maxSlots} Confirmed`;
+
+        if (selectedTourney.roomPublished) {
+          vaultCard.innerHTML = `
+            <div class="bg-gradient-to-r from-royal-900/70 via-obsidian-900 to-obsidian-950 border border-emerald-400/50 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 royal-glow">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider">🔓 CUSTOM ROOM LIVE</span>
+                <h4 class="font-display font-bold text-2xl text-white mt-1">Room ID: <span class="text-royal-400">${selectedTourney.roomId || 'TBA'}</span> • Pass: <span class="text-royal-400">${selectedTourney.roomPass || 'TBA'}</span></h4>
+                <p class="text-xs text-silver-300">${selectedTourney.title} • ${selectedTourney.schedule}</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="copyText('Room ID: ${selectedTourney.roomId} | Pass: ${selectedTourney.roomPass}', 'Room ID & Password copied!')" class="px-4 py-2.5 rounded-xl royal-gradient-btn text-white text-xs font-bold uppercase">Copy ID/Pass</button>
+                <button onclick="copyWhatsAppRoomAlert('${selectedTourney.id}')" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase">Copy WA Alert</button>
+              </div>
+            </div>
+          `;
+        } else {
+          vaultCard.innerHTML = `
+            <div class="bg-obsidian-900 border border-royal-400/30 rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-royal-500/15 border border-royal-400/30 flex items-center justify-center text-royal-400 text-lg shrink-0">🛡️</div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-royal-400">ANTI-LEAK ROOM VAULT LOCKED</span>
+                  <h4 class="font-display font-bold text-lg text-white">Room ID & Password Hidden Until 10 Mins Before Start</h4>
+                  <p class="text-xs text-silver-400">${selectedTourney.title} • ${selectedTourney.schedule}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const maxDisplay = Math.min(selectedTourney.maxSlots, 24);
+        let slotsHTML = '';
+        for (let i = 1; i <= maxDisplay; i++) {
+          const team = approvedTeams[i - 1];
+          slotsHTML += `
+            <div class="flex items-center justify-between px-3 py-2.5 rounded-xl border ${team ? 'bg-obsidian-950 border-royal-400/40' : 'bg-obsidian-950/40 border-white/5'}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="font-display font-bold text-sm px-2 py-0.5 rounded ${team ? 'bg-royal-500 text-white' : 'bg-white/5 text-silver-400'}">#${String(i).padStart(2, '0')}</span>
+                <span class="text-xs font-bold truncate ${team ? 'text-white' : 'text-silver-400 italic'}">${team ? `${team.teamName} (${team.teamTag})` : 'Open Slot'}</span>
+              </div>
+              ${team ? `<span class="text-[10px] font-bold text-emerald-400 shrink-0">✓</span>` : ''}
+            </div>
+          `;
+        }
+        slotGrid.innerHTML = slotsHTML;
+      }
+
+      renderMyMatches();
+    }
+
+    window.copyWhatsAppRoomAlert = function(tourneyId) {
+      const t = appState.tournaments.find(item => item.id === tourneyId);
+      if (!t) return;
+      const msg = `🔥 *PARATWADA ESPORTS — ROOM ALERT* 🔥\n\n🏆 Match: *${t.title}*\n🆔 Room ID: *${t.roomId}*\n🔑 Password: *${t.roomPass}*\n⏰ Start: *${t.schedule}*\n\n⚠️ Join your assigned slot strictly! No teaming/hacks.`;
+      copyText(msg, "WhatsApp Room Alert copied!");
+    };
+
+    window.downloadSlotSheetPoster = function() {
+      const selectEl = document.getElementById('slotSheetTourneySelect');
+      const t = appState.tournaments.find(item => item.id === selectEl?.value) || appState.tournaments[0];
+      if (!t) return;
+
+      const approved = appState.registrations.filter(r => r.tournamentId === t.id && r.status === 'APPROVED');
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+
+      const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
+      bg.addColorStop(0, '#04070F');
+      bg.addColorStop(1, '#091A3A');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(40, 40, 1000, 1270);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = 'bold 30px Rajdhani, sans-serif';
+      ctx.fillText('PARATWADA ESPORTS • OFFICIAL SLOT LIST', 540, 110);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 58px Rajdhani, sans-serif';
+      ctx.fillText(t.title, 540, 175);
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.fillText(`${t.mode} • ${t.schedule}`, 540, 225);
+
+      const slots = Math.min(t.maxSlots, 12);
+      for (let i = 0; i < slots; i++) {
+        const y = 280 + i * 78;
+        const team = approved[i];
+        ctx.fillStyle = team ? 'rgba(0, 102, 255, 0.25)' : 'rgba(15, 23, 42, 0.75)';
+        ctx.fillRect(100, y, 880, 64);
+        ctx.strokeStyle = team ? '#38BDF8' : 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(100, y, 880, 64);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#38BDF8';
+        ctx.font = 'bold 32px Rajdhani, sans-serif';
+        ctx.fillText(`SLOT #${String(i + 1).padStart(2, '0')}`, 130, y + 43);
+
+        ctx.fillStyle = team ? '#FFFFFF' : '#64748B';
+        ctx.font = 'bold 32px Rajdhani, sans-serif';
+        ctx.fillText(team ? `${team.teamName} (${team.teamTag})` : 'AVAILABLE SLOT', 310, y + 43);
+      }
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = 'bold 28px Rajdhani, sans-serif';
+      ctx.fillText(`IG: ${appState.settings.igHandle}  •  PLAY • FIGHT • WIN`, 540, 1270);
+
+      const a = document.createElement('a');
+      a.download = `Slot_Sheet_${t.title.replace(/[^a-zA-Z0-9]/g, '_')}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast("1080x1350 Slot Sheet PNG downloaded!");
+    };
+
+    // --- FFWS POINTS TABLE CALCULATOR ---
+    const FFWS_PLACE_POINTS = { 1: 12, 2: 9, 3: 8, 4: 7, 5: 6, 6: 5, 7: 4, 8: 3, 9: 2, 10: 1, 11: 0, 12: 0 };
+
+    window.addPointsTableEntry = function(e) {
+      e.preventDefault();
+      const teamName = document.getElementById('ptTeamInput').value.trim().toUpperCase();
+      const rank = parseInt(document.getElementById('ptRankInput').value, 10) || 12;
+      const kills = parseInt(document.getElementById('ptKillsInput').value, 10) || 0;
+      const pPts = FFWS_PLACE_POINTS[rank] ?? 0;
+
+      if (!appState.pointsStandings) appState.pointsStandings = [];
+      const existing = appState.pointsStandings.find(item => item.team === teamName);
+      if (existing) {
+        existing.matches += 1;
+        existing.placePts += pPts;
+        existing.killPts += kills;
+      } else {
+        appState.pointsStandings.push({ team: teamName, matches: 1, placePts: pPts, killPts: kills });
+      }
+
+      e.target.reset();
+      saveState();
+      showToast(`Updated standings for ${teamName}!`);
+    };
+
+    window.removePointsTeam = function(idx) {
+      appState.pointsStandings.splice(idx, 1);
+      saveState();
+    };
+
+    window.clearPointsTable = function() {
+      appState.pointsStandings = [];
+      saveState();
+      showToast("Points table cleared");
+    };
+
+    window.loadSamplePointsStandings = function() {
+      appState.pointsStandings = JSON.parse(JSON.stringify(DEFAULT_STATE.pointsStandings));
+      saveState();
+      showToast("Sample standings loaded");
+    };
+
+    function renderPointsTable() {
+      const tbody = document.getElementById('pointsTableBody');
+      if (!tbody) return;
+      const sorted = [...(appState.pointsStandings || [])].sort((a, b) => (b.placePts + b.killPts) - (a.placePts + a.killPts) || b.placePts - a.placePts);
+
+      tbody.innerHTML = sorted.length ? sorted.map((row, idx) => {
+        const total = row.placePts + row.killPts;
+        return `
+          <tr class="${idx === 0 ? 'bg-royal-500/10' : ''}">
+            <td class="py-3 px-3 font-display font-bold text-sm ${idx === 0 ? 'text-royal-400' : 'text-white'}">#${idx + 1}</td>
+            <td class="py-3 px-3 font-bold text-white">${row.team}</td>
+            <td class="py-3 px-3 text-center text-silver-300">${row.matches}</td>
+            <td class="py-3 px-3 text-center text-silver-200">${row.placePts}</td>
+            <td class="py-3 px-3 text-center text-silver-200">${row.killPts}</td>
+            <td class="py-3 px-3 text-center font-display font-bold text-base text-royal-400">${total}</td>
+            <td class="py-3 px-3 text-right">
+              <button onclick="removePointsTeam(${idx})" class="text-red-400 hover:underline text-[11px]">Remove</button>
+            </td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="7" class="py-6 text-center text-silver-400">No teams in points table yet. Add match results above!</td></tr>`;
+    }
+
+    window.downloadPointsTablePoster = function() {
+      const sorted = [...(appState.pointsStandings || [])].sort((a, b) => (b.placePts + b.killPts) - (a.placePts + a.killPts) || b.placePts - a.placePts);
+      const title = document.getElementById('ptTitleInput').value.trim().toUpperCase() || 'OVERALL STANDINGS';
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+
+      const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
+      bg.addColorStop(0, '#04070F');
+      bg.addColorStop(1, '#091A3A');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(40, 40, 1000, 1270);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = 'bold 30px Rajdhani, sans-serif';
+      ctx.fillText('PARATWADA ESPORTS • POINTS TABLE', 540, 110);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 50px Rajdhani, sans-serif';
+      ctx.fillText(title, 540, 175);
+
+      ctx.fillStyle = '#0066FF';
+      ctx.fillRect(80, 225, 920, 56);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 26px Rajdhani, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('RANK', 105, 262);
+      ctx.fillText('TEAM NAME', 210, 262);
+      ctx.textAlign = 'center';
+      ctx.fillText('M', 630, 262);
+      ctx.fillText('PLACE', 730, 262);
+      ctx.fillText('KILLS', 835, 262);
+      ctx.fillText('TOTAL', 940, 262);
+
+      sorted.slice(0, 12).forEach((row, idx) => {
+        const y = 295 + idx * 76;
+        ctx.fillStyle = idx === 0 ? 'rgba(56, 189, 248, 0.22)' : 'rgba(15, 23, 42, 0.78)';
+        ctx.fillRect(80, y, 920, 64);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = idx === 0 ? '#38BDF8' : '#FFFFFF';
+        ctx.font = 'bold 30px Rajdhani, sans-serif';
+        ctx.fillText(`#${idx + 1}`, 110, y + 42);
+        ctx.fillText(row.team.slice(0, 22), 210, y + 42);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#CBD5E1';
+        ctx.fillText(String(row.matches), 630, y + 42);
+        ctx.fillText(String(row.placePts), 730, y + 42);
+        ctx.fillText(String(row.killPts), 835, y + 42);
+
+        ctx.fillStyle = '#38BDF8';
+        ctx.font = 'bold 34px Rajdhani, sans-serif';
+        ctx.fillText(String(row.placePts + row.killPts), 940, y + 43);
+      });
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = 'bold 28px Rajdhani, sans-serif';
+      ctx.fillText(`IG: ${appState.settings.igHandle}  •  PLAY • FIGHT • WIN`, 540, 1275);
+
+      const a = document.createElement('a');
+      a.download = `Paratwada_Esports_Standings.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast("1080x1350 Points Table PNG downloaded!");
+    };
+
+    // --- TRACK UID / TEAM STATUS MODAL ---
+    window.openTrackStatusModal = function() {
+      document.getElementById('trackStatusModal').classList.remove('hidden');
+      runTrackUidSearch();
+    };
+
+    window.closeTrackStatusModal = function() {
+      document.getElementById('trackStatusModal').classList.add('hidden');
+    };
+
+    window.runTrackUidSearch = function() {
+      const q = document.getElementById('trackUidOrTeamInput').value.trim().toLowerCase();
+      const box = document.getElementById('trackSearchResults');
+      const matches = appState.registrations.filter(r => {
+        if (!q) return true;
+        const teamMatch = r.teamName.toLowerCase().includes(q) || r.teamTag.toLowerCase().includes(q);
+        const uidMatch = r.players.some(p => p.uid.includes(q) || p.ign.toLowerCase().includes(q));
+        return teamMatch || uidMatch;
+      });
+
+      box.innerHTML = matches.length ? matches.map(r => `
+        <div class="bg-obsidian-950 border border-white/10 rounded-xl p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <strong class="text-white">${r.teamName} (${r.teamTag})</strong>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${r.status === 'APPROVED' ? 'bg-emerald-500/20 text-emerald-400' : (r.status === 'REJECTED' ? 'bg-red-500/20 text-red-400' : 'bg-amber-500/20 text-amber-400')}">${r.status}</span>
+          </div>
+          <p class="text-[11px] text-royal-400">${r.tournamentTitle} (${r.mode})</p>
+          <p class="text-[11px] text-silver-400">Players: ${r.players.map(p => `${p.ign} [${p.uid}]`).join(', ')}</p>
+        </div>
+      `).join('') : `<p class="text-silver-400 text-center py-4">No registration found for "${q}".</p>`;
+    };
+
+    // --- JSON BACKUP & RESTORE FOR GITHUB PAGES ---
+    window.exportBackupJson = function() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `paratwada_esports_backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON downloaded!");
+    };
+
+    window.importBackupJson = function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && parsed.tournaments && parsed.settings) {
+            appState = parsed;
+            saveState();
+            showToast("Backup data restored successfully!");
+          } else {
+            showToast("Invalid backup JSON file!");
+          }
+        } catch (err) {
+          showToast("Failed to read JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // --- RENDER MY MATCHES & ROOM ID VIEW ---
+    function renderMyMatches() {
+      const container = document.getElementById('myMatchesList');
+      if (appState.registrations.length === 0) {
+        container.innerHTML = `<div class="bg-obsidian-900 border border-white/10 rounded-2xl p-6 text-center text-xs text-silver-400">No registrations found yet. Join a tournament from the Matches tab!</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.registrations.map(reg => {
+        const tourney = appState.tournaments.find(t => t.id === reg.tournamentId);
+        const isApproved = reg.status === 'APPROVED';
+        const isRejected = reg.status === 'REJECTED';
+        const canSeeRoom = isApproved && tourney && tourney.roomPublished;
+
+        const statusBadge = isApproved
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold uppercase">APPROVED</span>`
+          : (isRejected
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 text-[10px] font-bold uppercase">REJECTED</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-bold uppercase">PENDING VERIFICATION</span>`);
+
+        return `
+          <div class="bg-obsidian-900 border border-white/10 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold text-royal-400 uppercase">${reg.tournamentTitle} • ${reg.mode}</span>
+                <h4 class="font-display font-bold text-xl text-white">${reg.teamName} (${reg.teamTag})</h4>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${reg.players.map((p, idx) => `
+                <span class="text-[11px] bg-obsidian-950 border border-white/10 px-2.5 py-1 rounded-lg text-silver-200">
+                  <strong class="text-royal-400">P${idx + 1}:</strong> ${p.ign} <span class="text-silver-400">(${p.uid})</span>
+                </span>
+              `).join('')}
+            </div>
+
+            ${canSeeRoom ? `
+              <div class="bg-gradient-to-r from-royal-900/60 to-obsidian-950 border border-royal-400/50 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-emerald-400 block">LOBBY UNLOCKED</span>
+                  <p class="font-display font-bold text-base text-white">Room ID: <span class="text-royal-400">${tourney.roomId}</span> • Pass: <span class="text-royal-400">${tourney.roomPass}</span></p>
+                </div>
+                <button onclick="copyText('Room ID: ${tourney.roomId} | Pass: ${tourney.roomPass}', 'Room ID & Password copied!')" class="px-3 py-1.5 rounded-lg royal-gradient-btn text-white text-xs font-bold uppercase">Copy Room</button>
+              </div>
+            ` : `
+              <div class="bg-obsidian-950 border border-white/5 rounded-xl px-3 py-2 text-[11px] text-silver-400 flex items-center gap-2">
+                <span>🔒</span>
+                <span>${isApproved ? 'Slot Approved! Room ID & Password will unlock here 10 minutes before match start.' : 'Waiting for Organizer to verify your UIDs & approve slot.'}</span>
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- AUTH MODAL (PLAYER & ADMIN) ---
+    window.openAuthModal = function() {
+      if (playerProfile) {
+        document.getElementById('profIgnInput').value = playerProfile.ign || '';
+        document.getElementById('profUidInput').value = playerProfile.uid || '';
+        document.getElementById('profTeamInput').value = playerProfile.team || '';
+        document.getElementById('profWhatsappInput').value = playerProfile.whatsapp || '';
+      }
+      switchAuthTab(isAdminLoggedIn ? 'admin' : 'player');
+      document.getElementById('authModal').classList.remove('hidden');
+    };
+
+    window.closeAuthModal = function() {
+      document.getElementById('authModal').classList.add('hidden');
+    };
+
+    window.switchAuthTab = function(tab) {
+      const pForm = document.getElementById('playerAuthForm');
+      const aForm = document.getElementById('adminAuthForm');
+      const pBtn = document.getElementById('authTabPlayer');
+      const aBtn = document.getElementById('authTabAdmin');
+
+      if (tab === 'player') {
+        pForm.classList.remove('hidden');
+        aForm.classList.add('hidden');
+        pBtn.className = 'py-2 rounded-lg text-xs font-bold uppercase bg-royal-500 text-white';
+        aBtn.className = 'py-2 rounded-lg text-xs font-bold uppercase text-silver-400';
+      } else {
+        pForm.classList.add('hidden');
+        aForm.classList.remove('hidden');
+        aBtn.className = 'py-2 rounded-lg text-xs font-bold uppercase bg-royal-500 text-white';
+        pBtn.className = 'py-2 rounded-lg text-xs font-bold uppercase text-silver-400';
+      }
+    };
+
+    window.savePlayerProfile = function(e) {
+      e.preventDefault();
+      playerProfile = {
+        ign: document.getElementById('profIgnInput').value.trim(),
+        uid: document.getElementById('profUidInput').value.trim(),
+        team: document.getElementById('profTeamInput').value.trim().toUpperCase(),
+        whatsapp: document.getElementById('profWhatsappInput').value.trim()
+      };
+      localStorage.setItem('paratwada_player_profile_v1', JSON.stringify(playerProfile));
+      closeAuthModal();
+      renderHeaderAndPromos();
+      showToast(`Welcome, ${playerProfile.ign}! Profile saved.`);
+    };
+
+    window.submitAdminModalLogin = function(e) {
+      e.preventDefault();
+      const pin = document.getElementById('modalAdminPinInput').value.trim();
+      if (pin === appState.settings.adminPin) {
+        isAdminLoggedIn = true;
+        document.getElementById('modalAdminPinInput').value = '';
+        closeAuthModal();
+        renderHeaderAndPromos();
+        switchMainView('admin');
+        showToast("Admin Command Center Unlocked!");
+      } else {
+        showToast("Invalid Admin PIN!");
+      }
+    };
+
+    window.unlockAdminFromInline = function() {
+      const pin = document.getElementById('inlineAdminPinInput').value.trim();
+      if (pin === appState.settings.adminPin) {
+        isAdminLoggedIn = true;
+        document.getElementById('inlineAdminPinInput').value = '';
+        renderHeaderAndPromos();
+        renderAdminWorkspace();
+        showToast("Admin Command Center Unlocked!");
+      } else {
+        showToast("Incorrect PIN! Default is 1234");
+      }
+    };
+
+    window.lockAdminMode = function() {
+      isAdminLoggedIn = false;
+      renderHeaderAndPromos();
+      renderAdminWorkspace();
+      showToast("Admin Panel Locked");
+    };
+
+    window.openAdminWinnerQuickJump = function() {
+      switchMainView('admin');
+      if (isAdminLoggedIn) {
+        switchAdminSubTab((appState.winClaims && appState.winClaims.length > 0) ? 'win-claims' : 'announce-winner');
+      } else {
+        showToast("Enter Admin PIN (1234) to verify win proofs");
+      }
+    };
+
+    // --- ADMIN COMMAND CENTER ---
+    window.switchAdminSubTab = function(sub) {
+      ['inbox', 'win-claims', 'create-tourney', 'announce-winner', 'settings'].forEach(s => {
+        document.getElementById(`admin-panel-${s}`).classList.add('hidden');
+        const btn = document.getElementById(`admin-sub-${s}`);
+        btn.classList.remove('bg-royal-500', 'text-white');
+        btn.classList.add('text-silver-400');
+      });
+      document.getElementById(`admin-panel-${sub}`).classList.remove('hidden');
+      const active = document.getElementById(`admin-sub-${sub}`);
+      active.classList.remove('text-silver-400');
+      active.classList.add('bg-royal-500', 'text-white');
+    };
+
+    function renderAdminWorkspace() {
+      const locked = document.getElementById('adminLockedScreen');
+      const unlocked = document.getElementById('adminUnlockedWorkspace');
+      locked.classList.toggle('hidden', isAdminLoggedIn);
+      unlocked.classList.toggle('hidden', !isAdminLoggedIn);
+      if (!isAdminLoggedIn) return;
+
+      document.getElementById('totalSubmissionsLabel').textContent = `${appState.registrations.length} Total Entries`;
+      const inboxList = document.getElementById('adminRegistrationsList');
+      inboxList.innerHTML = appState.registrations.length ? appState.registrations.map(reg => {
+        const waDigits = reg.whatsapp.replace(/[^0-9]/g, '');
+        const waConfirmText = encodeURIComponent(`🔥 *PARATWADA ESPORTS* 🔥\nYour team *${reg.teamName} (${reg.teamTag})* is *APPROVED* for *${reg.tournamentTitle}*! Check the app 10 mins before start for Room ID & Pass.`);
+
+        return `
+          <div class="bg-obsidian-900 border ${reg.status === 'PENDING' ? 'border-amber-500/40' : 'border-white/10'} rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${reg.entryType === 'PAID' ? 'bg-amber-500/20 text-amber-400' : 'bg-emerald-500/20 text-emerald-400'}">${reg.entryType}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-royal-500/20 text-royal-400">${reg.mode}</span>
+                  <span class="text-[11px] text-silver-400">• ${reg.submittedAt}</span>
+                </div>
+                <h4 class="font-display font-bold text-xl text-white mt-1">${reg.teamName} (${reg.teamTag})</h4>
+                <p class="text-xs text-silver-300">Match: <strong class="text-white">${reg.tournamentTitle}</strong> • WhatsApp: <strong class="text-royal-400">${reg.whatsapp}</strong></p>
+                ${reg.utrId ? `<p class="text-xs text-amber-400 font-bold mt-0.5">UPI UTR ID: ${reg.utrId}</p>` : ''}
+              </div>
+
+              <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase ${reg.status === 'APPROVED' ? 'bg-emerald-500/20 text-emerald-400' : (reg.status === 'REJECTED' ? 'bg-red-500/20 text-red-400' : 'bg-amber-500/20 text-amber-400')}">
+                ${reg.status}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-obsidian-950 p-2.5 rounded-xl border border-white/10 text-xs">
+              ${reg.players.map((p, idx) => `
+                <div class="flex items-center justify-between px-2 py-1 rounded bg-obsidian-900">
+                  <span class="font-semibold text-white"><span class="text-royal-400 font-bold">P${idx + 1}:</span> ${p.ign}</span>
+                  <span class="font-mono text-[11px] text-silver-300">UID: ${p.uid}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button onclick="updateRegistrationStatus('${reg.id}', 'APPROVED')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase">Approve Slot</button>
+              <button onclick="updateRegistrationStatus('${reg.id}', 'REJECTED')" class="px-3.5 py-2 rounded-xl bg-red-950 hover:bg-red-900 border border-red-500/40 text-red-300 text-xs font-bold uppercase">Reject</button>
+              <a href="https://wa.me/${waDigits}?text=${waConfirmText}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/15 text-emerald-400 text-xs font-bold uppercase">WhatsApp Captain</a>
+              <button onclick="deleteRegistration('${reg.id}')" class="ml-auto text-[11px] text-silver-400 hover:text-red-400 underline">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('') : `<p class="text-xs text-silver-400">No player submissions yet.</p>`;
+
+      const claims = appState.winClaims || [];
+      document.getElementById('totalWinClaimsLabel').textContent = `${claims.length} Pending Claims`;
+      const winClaimsList = document.getElementById('adminWinClaimsList');
+      winClaimsList.innerHTML = claims.length ? claims.map(c => `
+        <div class="bg-obsidian-900 border border-royal-400/40 rounded-2xl p-4 space-y-3">
+          <div onclick="openImageLightbox('${c.imageDataUrl}', '${c.teamName} — ${c.tournamentTitle}')" class="rounded-xl overflow-hidden border border-white/15 bg-black aspect-video cursor-pointer">
+            <img src="${c.imageDataUrl}" alt="Booyah Screenshot" class="w-full h-full object-contain" />
+          </div>
+          <div class="space-y-1 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-royal-400 font-bold uppercase">${c.tournamentTitle}</span>
+              <span class="text-silver-400">${c.submittedAt}</span>
+            </div>
+            <h4 class="font-display font-bold text-xl text-white">${c.teamName}</h4>
+            <p class="text-silver-300">Kills: <strong class="text-white">${c.kills}</strong> • Captain UID: <strong class="text-royal-400">${c.captainUid}</strong></p>
+            <p class="text-silver-400 text-[11px]">Roster: ${c.roster}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="approveWinClaimToPodium('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase">Verify & Feature on Podium</button>
+            <button onclick="rejectWinClaim('${c.id}')" class="px-3.5 py-2.5 rounded-xl bg-red-950 border border-red-500/40 text-red-300 text-xs font-bold uppercase">Reject</button>
+          </div>
+        </div>
+      `).join('') : `<p class="text-xs text-silver-400 col-span-2">No pending winning image proofs right now.</p>`;
+
+      const manageTourneyList = document.getElementById('adminManageTournamentsList');
+      manageTourneyList.innerHTML = appState.tournaments.map(t => `
+        <div class="bg-obsidian-900 border border-white/10 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${t.type === 'PAID' ? 'bg-amber-500/20 text-amber-400' : 'bg-emerald-500/20 text-emerald-400'}">${t.type}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-royal-500/20 text-royal-400">${t.mode}</span>
+            </div>
+            <h4 class="font-display font-bold text-lg text-white mt-1">${t.title}</h4>
+            <p class="text-silver-400">Room ID: <strong class="text-white">${t.roomId || 'Not Set'}</strong> • Pass: <strong class="text-white">${t.roomPass || 'Not Set'}</strong></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleTourneyRoomPublish('${t.id}')" class="px-3 py-2 rounded-xl font-bold uppercase ${t.roomPublished ? 'bg-emerald-600 text-white' : 'bg-royal-500/20 border border-royal-400/40 text-royal-400'}">
+              ${t.roomPublished ? 'Room Published ✓' : 'Publish Room ID'}
+            </button>
+            <button onclick="deleteTournament('${t.id}')" class="px-3 py-2 rounded-xl bg-red-950 border border-red-500/40 text-red-300 font-bold uppercase">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      const winManageList = document.getElementById('adminWinnersManageList');
+      winManageList.innerHTML = appState.winners.map(w => `
+        <div class="bg-obsidian-900 border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <strong class="text-white">${w.teamName}</strong> — <span class="text-royal-400">${w.titleAwarded}</span>
+          </div>
+          <button onclick="deleteWinner('${w.id}')" class="text-red-400 hover:underline font-semibold">Remove</button>
+        </div>
+      `).join('');
+
+      document.getElementById('setFirebaseUrlInput').value = appState.settings.firebaseDbUrl || '';
+      document.getElementById('setHeadlineInput').value = appState.settings.headline;
+      document.getElementById('setYtHandleInput').value = appState.settings.ytHandle;
+      document.getElementById('setYtUrlInput').value = appState.settings.ytUrl;
+      document.getElementById('setIgHandleInput').value = appState.settings.igHandle;
+      document.getElementById('setIgUrlInput').value = appState.settings.igUrl;
+      document.getElementById('setUpiIdInput').value = appState.settings.upiId;
+      document.getElementById('setAdminPinInput').value = appState.settings.adminPin;
+    }
+
+    window.updateRegistrationStatus = function(regId, newStatus) {
+      const reg = appState.registrations.find(r => r.id === regId);
+      if (!reg) return;
+      reg.status = newStatus;
+      saveState();
+      showToast(`${reg.teamName} marked as ${newStatus}!`);
+    };
+
+    window.deleteRegistration = function(regId) {
+      appState.registrations = appState.registrations.filter(r => r.id !== regId);
+      saveState();
+      showToast("Registration removed");
+    };
+
+    window.toggleNewTourneyFeeField = function() {
+      const isPaid = document.getElementById('newTourneyType').value === 'PAID';
+      document.getElementById('newTourneyFeeWrap').classList.toggle('hidden', !isPaid);
+    };
+
+    window.handleCreateTournament = function(e) {
+      e.preventDefault();
+      const type = document.getElementById('newTourneyType').value;
+      const newT = {
+        id: 't_' + Date.now(),
+        title: document.getElementById('newTourneyTitle').value.trim().toUpperCase(),
+        type,
+        mode: document.getElementById('newTourneyMode').value,
+        fee: type === 'PAID' ? (document.getElementById('newTourneyFee').value.trim() || '₹50') : 'FREE',
+        prize: document.getElementById('newTourneyPrize').value.trim(),
+        schedule: document.getElementById('newTourneySchedule').value.trim(),
+        maxSlots: parseInt(document.getElementById('newTourneyMaxSlots').value, 10) || 12,
+        roomId: document.getElementById('newTourneyRoomId').value.trim(),
+        roomPass: document.getElementById('newTourneyRoomPass').value.trim(),
+        roomPublished: false
+      };
+
+      appState.tournaments.unshift(newT);
+      e.target.reset();
+      toggleNewTourneyFeeField();
+      saveState();
+      showToast(`Published ${newT.title}!`);
+    };
+
+    window.toggleTourneyRoomPublish = function(tourneyId) {
+      const t = appState.tournaments.find(item => item.id === tourneyId);
+      if (!t) return;
+      t.roomPublished = !t.roomPublished;
+      saveState();
+      showToast(t.roomPublished ? "Room ID & Password unlocked for approved players!" : "Room ID hidden from players");
+    };
+
+    window.deleteTournament = function(tourneyId) {
+      appState.tournaments = appState.tournaments.filter(t => t.id !== tourneyId);
+      saveState();
+      showToast("Tournament deleted");
+    };
+
+    window.handleAnnounceWinner = function(e) {
+      e.preventDefault();
+      const newWin = {
+        id: 'win_' + Date.now(),
+        teamName: document.getElementById('winTeamInput').value.trim().toUpperCase(),
+        tournamentTitle: document.getElementById('winTourneyInput').value.trim().toUpperCase(),
+        titleAwarded: document.getElementById('winTitleBadgeInput').value.trim(),
+        mvp: document.getElementById('winMvpInput').value.trim(),
+        roster: document.getElementById('winRosterInput').value.trim(),
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+      };
+
+      appState.winners.unshift(newWin);
+      e.target.reset();
+      saveState();
+      showToast(`${newWin.teamName} crowned in Hall of Champions!`);
+    };
+
+    window.approveWinClaimToPodium = function(claimId) {
+      const idx = (appState.winClaims || []).findIndex(c => c.id === claimId);
+      if (idx === -1) return;
+      const claim = appState.winClaims[idx];
+
+      appState.winners.unshift({
+        id: 'win_' + Date.now(),
+        teamName: claim.teamName,
+        tournamentTitle: claim.tournamentTitle,
+        titleAwarded: `👑 VERIFIED BOOYAH CHAMPION • ${claim.kills} KILLS`,
+        mvp: `UID ${claim.captainUid} (${claim.kills} Team Kills)`,
+        roster: claim.roster,
+        imageDataUrl: claim.imageDataUrl,
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+      });
+
+      appState.winClaims.splice(idx, 1);
+      saveState();
+      showToast(`${claim.teamName} verified & featured on Podium!`);
+    };
+
+    window.rejectWinClaim = function(claimId) {
+      appState.winClaims = (appState.winClaims || []).filter(c => c.id !== claimId);
+      saveState();
+      showToast("Winning proof rejected");
+    };
+
+    window.deleteWinner = function(winId) {
+      appState.winners = appState.winners.filter(w => w.id !== winId);
+      saveState();
+      showToast("Winner removed from Podium");
+    };
+
+    window.saveSiteSettings = function() {
+      appState.settings.headline = document.getElementById('setHeadlineInput').value.trim() || DEFAULT_STATE.settings.headline;
+      appState.settings.ytHandle = document.getElementById('setYtHandleInput').value.trim() || '@aadi.plays_';
+      appState.settings.ytUrl = document.getElementById('setYtUrlInput').value.trim() || 'https://youtube.com/@aadi.plays_';
+      appState.settings.igHandle = document.getElementById('setIgHandleInput').value.trim() || '@paratwada_esports';
+      appState.settings.igUrl = document.getElementById('setIgUrlInput').value.trim() || 'https://instagram.com/paratwada_esports';
+      appState.settings.upiId = document.getElementById('setUpiIdInput').value.trim() || 'paratwadaesports@upi';
+      const newPin = document.getElementById('setAdminPinInput').value.trim();
+      if (newPin.length >= 4) appState.settings.adminPin = newPin;
+
+      saveState();
+      showToast("All site links, headline & settings updated!");
+    };
+
+    window.exportRegistrationsText = function() {
+      if (appState.registrations.length === 0) {
+        showToast("No registrations to export!");
+        return;
+      }
+      let out = "PARATWADA ESPORTS — REGISTERED TEAMS & UIDS\n\n";
+      appState.registrations.forEach((r, idx) => {
+        out += `${idx + 1}. [${r.status}] ${r.teamName} (${r.teamTag}) - ${r.tournamentTitle} (${r.mode})\n`;
+        r.players.forEach((p, pIdx) => {
+          out += `   P${pIdx + 1}: ${p.ign} | UID: ${p.uid}\n`;
+        });
+        out += `   WhatsApp: ${r.whatsapp}${r.utrId ? ` | UTR: ${r.utrId}` : ''}\n\n`;
+      });
+      copyText(out, "All team rosters & UIDs copied to clipboard!");
+    };
+
+    function renderEverything() {
+      renderHeaderAndPromos();
+      renderTournaments();
+      renderChampions();
+      renderSlotsAndRoomView();
+      renderPointsTable();
+      renderAdminWorkspace();
+    }
+
+    // Boot App & Start Auto-Sync Polling if Firebase URL is configured
+    renderEverything();
+    if (appState.settings.firebaseDbUrl) {
+      pullStateFromFirebase(true);
+    }
+    setInterval(() => {
+      if (appState.settings.firebaseDbUrl && !document.hidden) {
+        pullStateFromFirebase(true);
+      }
+    }, 12000);
+  </script>
+</body>
+</html>
